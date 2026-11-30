@@ -1,138 +1,154 @@
+
 # Datheon – Structured Document Extractor
 
 A Python-based Generative AI application that extracts structured information from invoices and resumes using Google's Gemini API and validates the results with Pydantic.
 
-This project is developed as **Task 1: Structured LLM Prompt Pipeline & JSON Extractor** for the Datheon Python + Generative AI & LangChain Internship.
+This project was developed as **Task 1: Structured LLM Prompt Pipeline & JSON Extractor** for the Datheon Python + Generative AI & LangChain Internship.
 
 ## Features
 
-- Extract structured information from invoices.
-- Extract personal, educational and professional information from resumes.
-- Use Google Gemini for LLM-powered information extraction.
-- Generate structured JSON responses.
-- Validate extracted data using Pydantic models.
-- Handle missing fields without intentionally inventing information.
-- Retry temporary Gemini server errors using exponential backoff.
-- Save extracted results as JSON files.
-- Support environment-based API configuration.
+* Extract structured information from invoices.
+* Extract personal, educational and professional information from resumes.
+* Use Google Gemini for LLM-powered information extraction.
+* Generate structured JSON responses.
+* Validate extracted data using Pydantic models.
+* Handle missing fields without intentionally inventing information.
+* Retry temporary Gemini server errors using exponential backoff.
+* Save extracted results as JSON files.
+* Support environment-based API configuration.
 
 ## Technology Stack
 
-- Python 3.12
-- Google Gemini API
-- Google Gen AI SDK
-- Pydantic
-- python-dotenv
-- JSON
+* Python 3.12
+* Google Gemini API
+* Google Gen AI SDK
+* Pydantic
+* python-dotenv
+* JSON
 
 ## Project Structure
 
-```text
-task_1_structured_extractor/
+```
+Datheon_Generative_AI_Internship/
 │
-├── app/
-│   ├── __init__.py
-│   ├── schemas.py
-│   └── extractor.py
-│
-├── sample_documents/
-│   ├── sample_invoice.txt
-│   └── sample_resume.txt
-│
-├── output/
-│
-├── main.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+└── task_1_structured_extractor/
+    │
+    ├── app/
+    │   ├── __init__.py
+    │   ├── schemas.py
+    │   └── extractor.py
+    │
+    ├── sample_documents/
+    │   ├── sample_invoice.txt
+    │   └── sample_resume.txt
+    │
+    ├── output/
+    │
+    ├── main.py
+    ├── requirements.txt
+    ├── .env
+    ├── .env.example
+    ├── .gitignore
+    └── README.md
 ```
 
 ## Installation
 
 ### 1. Clone the repository
 
-```cmd
-https://github.com/blessed1adeoye/Datheon_Generative_AI_Internship
+```
+git clone https://github.com/blessed1adeoye/Datheon_Generative_AI_Internship.git
 ```
 
-### 2. Enter the project directory
+### 2. Navigate to the project directory
 
-```cmd
+```
+cd Datheon_Generative_AI_Internship
 cd task_1_structured_extractor
 ```
 
 ### 3. Create a virtual environment
 
-```cmd
+```
 python -m venv venv
 ```
 
 ### 4. Activate the virtual environment
 
-Windows CMD:
+For Windows CMD:
 
-```cmd
+```
 venv\Scripts\activate
 ```
 
 ### 5. Install dependencies
 
-```cmd
+```
 pip install -r requirements.txt
 ```
 
 ### 6. Configure the Gemini API key
 
-Create a `.env` file in the project directory.
+Create a `<span>.env</span>` file inside the `<span>task_1_structured_extractor</span>` directory.
 
-Add:
+Copy the configuration from `<span>.env.example</span>`:
 
-```env
+```
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-3.1-flash-lite
 ```
 
-Replace the placeholder with your own Gemini API key.
+Replace the placeholder with your actual Gemini API key.
 
-Never publish your `.env` file or expose your API key.
+You can obtain an API key through [Google AI Studio](https://aistudio.google.com/).
+
+**Security:** Never publish your actual `<span>.env</span>` file or expose your API key. The `<span>.env</span>` file is excluded from Git through `<span>.gitignore</span>`.
 
 ## Usage
 
-Run the application:
+Run the application from the `<span>task_1_structured_extractor</span>` directory:
 
-```cmd
+```
 python main.py
 ```
 
 Choose the document type:
 
-```text
+```
+============================================================
+DATHEON - STRUCTURED DOCUMENT EXTRACTOR
+============================================================
+
+Choose document type:
 1. Invoice
 2. Resume
 ```
 
+Enter `<span>1</span>` for invoice extraction or `<span>2</span>` for resume extraction.
+
 Provide the path to the document text file.
 
-Example invoice:
+### Example invoice
 
-```text
+```
 sample_documents/sample_invoice.txt
 ```
 
-Example resume:
+### Example resume
 
-```text
+```
 sample_documents/sample_resume.txt
 ```
 
-The application sends the document to Gemini, validates the structured response and saves the result in the output directory.
+The application reads the document, builds an extraction prompt, sends the request to Gemini, validates the structured response using Pydantic and saves the result as a JSON file.
 
 ## Example Output
 
-Invoice extraction:
+### Invoice Extraction
 
-```json
+Example of the structured invoice response:
+
+```
 {
     "document_type": "invoice",
     "invoice_number": "INV-2026-0045",
@@ -144,94 +160,141 @@ Invoice extraction:
 }
 ```
 
-The actual output also includes invoice dates, customer information, line items, notes and missing fields.
+The complete invoice response also includes:
 
-Generated files:
+* Issue date
+* Due date
+* Customer information
+* Line items
+* Quantity and unit prices
+* Payment notes
+* Missing fields
 
-```text
+### Resume Extraction
+
+The resume extractor supports:
+
+* Full name
+* Email address
+* Phone number
+* Location
+* Professional summary
+* Skills
+* Work experience
+* Education
+* Certifications
+* Missing fields
+
+### Generated JSON Files
+
+Successful extractions are saved in the `<span>output/</span>` directory.
+
+```
 output/
 ├── invoice_extraction.json
 └── resume_extraction.json
 ```
 
-## Architecture
+Each new extraction of the same document type overwrites the previous output file.
 
-```text
-User
- |
- v
-main.py
- |
- v
-Read Document
- |
- v
-Build Extraction Prompt
- |
- v
-Google Gemini API
- |
- v
-Structured JSON Response
- |
- v
-Pydantic Validation
- |
- v
-Save JSON Output
+## Application Architecture
+
+The application follows a structured LLM extraction pipeline:
+
+```
+             User
+               |
+               v
+            main.py
+               |
+               v
+        Read Document File
+               |
+               v
+      Build Extraction Prompt
+               |
+               v
+       Google Gemini API
+               |
+               v
+     Structured JSON Response
+               |
+               v
+      Pydantic Validation
+               |
+               v
+        Save JSON Output
+               |
+               v
+             User
 ```
 
 ## Data Validation
 
-Pydantic models define the expected output structure for invoices and resumes.
+Pydantic models define the expected structure of the extracted information.
 
-The application validates the JSON response before saving it.
+The application supports the following models:
 
-Supported document schemas:
+| Model          | Purpose                            |
+| -------------- | ---------------------------------- |
+| InvoiceData    | Defines invoice information        |
+| LineItem       | Defines individual invoice items   |
+| ResumeData     | Defines resume information         |
+| WorkExperience | Defines employment history         |
+| Education      | Defines educational qualifications |
 
-- InvoiceData
-- ResumeData
-- LineItem
-- WorkExperience
-- Education
+The Gemini response is validated against the selected Pydantic model before the application returns and saves the extracted data.
 
 ## Error Handling
 
 The application includes:
 
-- Empty document validation.
-- Unsupported document type validation.
-- Gemini API response validation.
-- Retry handling for temporary server errors.
-- JSON validation using Pydantic.
+* Empty document validation.
+* Unsupported document type validation.
+* Missing API key detection.
+* Empty Gemini response detection.
+* JSON response validation.
+* Retry handling for temporary Gemini server errors.
+* Exponential backoff between retry attempts.
 
 ## Testing
 
-The application has been tested with:
+The application has been successfully tested with both supported document types.
 
-- Invoice extraction.
-- Resume extraction.
-- Structured JSON generation.
-- Pydantic validation.
-- JSON file saving.
+| Test                       | Result |
+| -------------------------- | ------ |
+| Invoice extraction         | Passed |
+| Resume extraction          | Passed |
+| Gemini API integration     | Passed |
+| Structured JSON generation | Passed |
+| Pydantic validation        | Passed |
+| JSON file generation       | Passed |
+
+Testing was performed using sample invoice and resume text documents.
 
 ## Security and Privacy
 
-- API credentials are stored in environment variables.
-- `.env` is excluded from Git.
-- Sample documents should contain synthetic or public information.
-- Generated personal information should not be committed to a public repository.
+* API credentials are stored in environment variables.
+* `<span>.env</span>` is excluded from Git.
+* `<span>.env.example</span>` provides a safe configuration template.
+* Sample documents should contain synthetic or public information.
+* Generated files containing personal information should not be committed to a public repository.
+* Extracted information should be checked against its original document before being used for important decisions.
 
 ## Future Improvements
 
-- PDF and DOCX document support.
-- Streamlit web interface.
-- Batch document processing.
-- More document types.
-- Improved extraction accuracy evaluation.
-- Automated testing.
+Potential enhancements include:
 
-## Internship
+* PDF document extraction.
+* DOCX document extraction.
+* Streamlit web interface.
+* Batch document processing.
+* Additional document types.
+* Improved extraction accuracy evaluation.
+* Automated unit and integration testing.
+* More advanced document processing and LLM workflows.
+
+## Internship Information
 
 **Programme:** Datheon Python + Generative AI & LangChain Internship
 
@@ -239,6 +302,8 @@ The application has been tested with:
 
 **Developer:** Omobuwa Blessed Adeoye
 
+**GitHub Repository:**[Datheon Generative AI Internship](https://github.com/blessed1adeoye/Datheon_Generative_AI_Internship)
+
 ---
 
-Built with Python, Gemini and Pydantic.
+Built with Python, Google Gemini and Pydantic.
