@@ -1,0 +1,15 @@
+task_2_document_qa_rag/
+│
+├── app/
+│   └── __init__.py
+│
+├── documents/
+│
+├── vector_store/
+│
+├── main.py
+├── requirements.txt
+├── .env
+├── .env.example
+├── .gitignore
+└── README.md
