@@ -1,0 +1,17 @@
+Datheon_Generative_AI_Internship/
+│
+├── venv/
+│
+└── task_1_structured_extractor/
+    ├── app/
+    │   ├── __init__.py
+    │   ├── schemas.py
+    │   └── extractor.py
+    │
+    ├── sample_documents/
+    ├── output/
+    ├── main.py
+    ├── .env
+    ├── .env.example
+    ├── .gitignore
+    └── README.md

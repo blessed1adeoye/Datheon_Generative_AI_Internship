@@ -1,0 +1,26 @@
+INVOICE
+
+Invoice Number: INV-2026-0045
+Issue Date: November 25, 2026
+Due Date: December 10, 2026
+
+Vendor: BrightTech Solutions Ltd.
+Customer: Blessedera GlowTechies Innovative Enterprises
+
+Description: Python Developer
+Quantity: 2
+Unit Price: 150000
+Amount: 300000
+
+Description: AI Integration Service
+Quantity: 1
+Unit Price: 250000
+Amount: 250000
+
+Subtotal: 550000
+Tax: 41250
+Total: 591250
+
+Currency: NGN
+
+Payment Terms: Payment due within 15 days.

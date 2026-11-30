@@ -1,0 +1,34 @@
+CURRICULUM VITAE
+
+Full Name: John Adewale
+Email: john.adewale@example.com
+Phone: +2348000000000
+Location: Ibadan, Oyo State, Nigeria
+
+PROFESSIONAL SUMMARY
+Python developer with experience in data processing
+and healthcare information systems.
+
+SKILLS
+Python, Django, SQL, Data Analysis, REST APIs
+
+WORK EXPERIENCE
+
+Job Title: Python Developer
+Organization: BrightTech Solutions Ltd.
+Start Date: January 2024
+End Date: Present
+
+Responsibilities:
+- Develop Python applications.
+- Build REST APIs.
+- Process and analyse structured data.
+
+EDUCATION
+
+Qualification: B.Sc. Computer Science
+Institution: University of Ibadan
+Graduation Year: 2023
+
+CERTIFICATIONS
+Python Programming Certificate
