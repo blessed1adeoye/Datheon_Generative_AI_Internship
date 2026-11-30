@@ -53,7 +53,7 @@ task_1_structured_extractor/
 ### 1. Clone the repository
 
 ```cmd
-git clone YOUR_GITHUB_REPOSITORY_URL
+https://github.com/blessed1adeoye/Datheon_Generative_AI_Internship
 ```
 
 ### 2. Enter the project directory
