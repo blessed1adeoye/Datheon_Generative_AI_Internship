@@ -1,1 +1,20 @@
-venv\
+# Root and nested virtual environments
+/venv/
+**/venv/
+.venv/
+**/.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Generated vector databases
+vector_store/
+
+# Editor settings
+.vscode/

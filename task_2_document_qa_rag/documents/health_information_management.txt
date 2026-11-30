@@ -1,0 +1,123 @@
+
+HEALTH INFORMATION MANAGEMENT: FUNDAMENTALS
+
+1. DEFINITION
+
+Health Information Management (HIM) is the professional practice of
+managing, organising, coding, storing, retrieving, protecting and
+maintaining healthcare information to support effective healthcare
+delivery, administration, research and decision-making.
+
+2. HEALTH RECORDS ADMINISTRATION
+
+Health records administration involves the systematic creation,
+organisation, maintenance, storage, retrieval and management of
+patient health records.
+
+A health record documents relevant information about a patient's
+care and interactions with healthcare providers. It supports
+continuity of care, communication, accountability and appropriate
+healthcare decision-making.
+
+3. CLINICAL DOCUMENTATION
+
+Clinical documentation is the recording of relevant patient care
+information by authorised healthcare professionals.
+
+Good clinical documentation should be:
+- Accurate
+- Complete
+- Timely
+- Legible
+- Consistent
+- Properly authenticated
+
+Incomplete or inaccurate documentation can affect patient care,
+reporting, research and healthcare decision-making.
+
+4. CLINICAL CODING
+
+Clinical coding is the process of translating documented diagnoses,
+procedures and other healthcare information into standardised codes
+using an approved classification system.
+
+Clinical coding supports:
+- Disease and procedure classification
+- Health statistics and reporting
+- Resource planning
+- Research
+- Healthcare administration
+
+Coding must be based on the available clinical documentation and
+applicable coding guidelines. Coders should not invent diagnoses
+or assign unsupported codes.
+
+5. HEALTH INFORMATION QUALITY
+
+Healthcare information quality refers to the fitness of health data
+for its intended purpose.
+
+Important data quality dimensions include:
+
+Accuracy: Information correctly represents the documented facts.
+
+Completeness: Required information is present.
+
+Consistency: Information does not conflict across records or systems.
+
+Timeliness: Information is recorded and made available when needed.
+
+Validity: Information follows defined formats, rules and standards.
+
+Uniqueness: Duplicate records and unnecessary duplication are avoided.
+
+6. CONFIDENTIALITY AND SECURITY
+
+Healthcare information must be protected against unauthorised access,
+disclosure, alteration, loss and destruction.
+
+Good information security practices include:
+- Role-based access control
+- Strong authentication
+- Secure storage
+- Access monitoring and audit trails
+- Appropriate backups
+- Staff confidentiality training
+
+Healthcare information should only be accessed or disclosed for
+authorised and legitimate purposes, in accordance with applicable
+laws, policies and professional obligations.
+
+7. ELECTRONIC HEALTH RECORDS
+
+An Electronic Health Record (EHR) is a digital system used to capture,
+store, manage and retrieve patient health information.
+
+EHR systems can support:
+- Patient registration
+- Clinical documentation
+- Laboratory and diagnostic reporting
+- Medication management
+- Clinical coding
+- Reporting and analytics
+- Continuity of care
+
+Effective EHR implementation requires appropriate infrastructure,
+trained personnel, data governance, security controls and reliable
+information management processes.
+
+8. ROLE OF HEALTH INFORMATION MANAGEMENT PROFESSIONALS
+
+Health Information Management professionals help ensure that
+healthcare information is accurate, accessible, secure, organised
+and available for authorised use.
+
+Their responsibilities may include:
+- Health records administration
+- Clinical coding
+- Documentation quality review
+- Health data management
+- Information governance
+- Medical statistics and reporting
+- EHR administration
+- Supporting healthcare decision-making

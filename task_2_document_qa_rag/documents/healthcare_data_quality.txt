@@ -1,0 +1,164 @@
+HEALTHCARE DATA QUALITY AND INFORMATION GOVERNANCE
+
+1. INTRODUCTION
+
+Healthcare data quality describes how well health information meets
+the requirements of its intended use. Reliable healthcare data
+supports patient care, hospital administration, research, reporting
+and decision-making.
+
+Information governance provides the policies, responsibilities,
+processes and controls required to manage healthcare information
+throughout its lifecycle.
+
+2. DIMENSIONS OF HEALTHCARE DATA QUALITY
+
+Accuracy:
+Data should correctly represent the information documented by
+authorised healthcare professionals.
+
+Completeness:
+Required data fields should contain the necessary information.
+
+Consistency:
+Information should remain consistent across records, departments
+and information systems.
+
+Timeliness:
+Data should be recorded, updated and made available when required.
+
+Validity:
+Data should conform to defined formats, standards and business rules.
+
+Uniqueness:
+Duplicate patient records and unnecessary duplicate entries should
+be identified and appropriately managed.
+
+3. COMMON HEALTHCARE DATA QUALITY PROBLEMS
+
+Common problems include:
+- Missing patient information
+- Incorrect demographic details
+- Duplicate patient records
+- Inconsistent dates and formats
+- Incomplete clinical documentation
+- Incorrect data entry
+- Delayed record updates
+- Inconsistent coding practices
+
+These problems can affect healthcare reporting, operational
+efficiency, continuity of care and decision-making.
+
+4. DATA QUALITY IMPROVEMENT
+
+Healthcare organisations can improve data quality through:
+
+- Standardised data entry procedures
+- Staff training
+- Routine data quality audits
+- Validation rules
+- Duplicate record detection
+- Documentation reviews
+- Regular feedback to departments
+- Monitoring data quality indicators
+
+Data quality checks should be documented, repeatable and assigned
+to responsible personnel.
+
+5. INFORMATION GOVERNANCE
+
+Information governance is the framework through which an
+organisation manages information responsibly.
+
+It covers:
+- Information ownership and accountability
+- Data quality management
+- Confidentiality and privacy
+- Information security
+- Access management
+- Records retention
+- Information sharing
+- Audit and compliance monitoring
+
+6. ACCESS CONTROL
+
+Access control ensures that users can only access information
+appropriate to their authorised responsibilities.
+
+Role-based access control assigns permissions according to
+organisational roles.
+
+Examples include:
+- Records personnel managing authorised health records functions
+- Clinicians accessing information needed for patient care
+- Administrators accessing approved operational reports
+- System administrators managing technical infrastructure
+
+Access permissions should follow the principle of least privilege.
+Users should only receive the access necessary to perform their
+assigned duties.
+
+7. AUDIT TRAILS
+
+An audit trail is a chronological record of activities performed
+within an information system.
+
+Depending on the system, audit trails may record:
+- User identification
+- Date and time of access
+- Records viewed or modified
+- Changes made
+- Actions performed
+- Relevant access or security events
+
+Audit trails support accountability, security monitoring and
+investigation of inappropriate access or changes.
+
+8. RECORDS RETENTION AND DISPOSAL
+
+Healthcare records should be retained and disposed of according
+to applicable laws, regulations, professional requirements and
+organisational policies.
+
+A records retention policy should define:
+- Record categories
+- Retention periods
+- Storage requirements
+- Responsible personnel
+- Authorised disposal procedures
+
+Records should not be destroyed or disposed of without appropriate
+authorisation.
+
+9. DATA BACKUP AND RECOVERY
+
+Data backup involves creating additional copies of information
+to support recovery following accidental deletion, system failure,
+cyber incidents or other disruptions.
+
+A backup and recovery programme should include:
+- Scheduled backups
+- Secure backup storage
+- Access restrictions
+- Backup integrity checks
+- Periodic recovery testing
+- Documented recovery procedures
+
+10. RESPONSIBILITIES OF HEALTH INFORMATION MANAGEMENT
+PROFESSIONALS
+
+Health Information Management professionals contribute to
+information governance through:
+
+- Maintaining organised health records
+- Reviewing documentation quality
+- Supporting clinical coding accuracy
+- Monitoring health information completeness
+- Promoting confidentiality
+- Supporting records retention procedures
+- Participating in data quality audits
+- Supporting accurate healthcare reporting
+
+Effective information governance requires collaboration among
+healthcare professionals, management, information technology
+personnel and Health Information Management professionals.
