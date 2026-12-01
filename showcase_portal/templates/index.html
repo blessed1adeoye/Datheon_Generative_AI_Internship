@@ -1,0 +1,344 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | {{ site.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+
+            <div class="col-lg-7">
+
+                <span class="hero-label">
+                    <i class="bi bi-stars me-2"></i>
+                    PYTHON + GENERATIVE AI INTERNSHIP
+                </span>
+
+                <h1 class="hero-title mt-4">
+                    Engineering the
+                    <span>Future with AI.</span>
+                </h1>
+
+                <p class="hero-description mt-4">
+                    Welcome to the BGIE AI Innovation Hub — a showcase
+                    of four independent projects exploring structured
+                    AI extraction, Retrieval-Augmented Generation,
+                    intelligent AI agents and conversational AI.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+
+                    <a href="{{ url_for('tasks_page') }}"
+                       class="btn btn-primary btn-lg">
+                        <i class="bi bi-grid-3x3-gap-fill me-2"></i>
+                        Explore Projects
+                    </a>
+
+                    <a href="{{ url_for('about') }}"
+                       class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-person-circle me-2"></i>
+                        About Developer
+                    </a>
+
+                </div>
+
+                <div class="hero-meta mt-5">
+                    <span>
+                        <i class="bi bi-code-slash me-2"></i>
+                        Python Development
+                    </span>
+
+                    <span>
+                        <i class="bi bi-cpu me-2"></i>
+                        Generative AI
+                    </span>
+
+                    <span>
+                        <i class="bi bi-database me-2"></i>
+                        Intelligent Data Systems
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+
+                <div class="hero-visual">
+
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+
+                    <div class="visual-core">
+                        <i class="bi bi-robot"></i>
+                        <span>BGIE AI</span>
+                    </div>
+
+                    <div class="floating-icon icon-python">
+                        <i class="bi bi-code-square"></i>
+                    </div>
+
+                    <div class="floating-icon icon-database">
+                        <i class="bi bi-database-fill"></i>
+                    </div>
+
+                    <div class="floating-icon icon-brain">
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+
+                    <div class="floating-icon icon-gear">
+                        <i class="bi bi-gear-fill"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Statistics -->
+<section class="stats-section">
+    <div class="container">
+
+        <div class="row g-4 text-center">
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-grid-fill"></i>
+                    <h2>{{ tasks|length }}</h2>
+                    <p>AI Projects</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-braces"></i>
+                    <h2>Python</h2>
+                    <p>Core Language</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-stars"></i>
+                    <h2>GenAI</h2>
+                    <p>AI Technology</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-layers-fill"></i>
+                    <h2>4</h2>
+                    <p>Project Areas</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Introduction -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">
+                <i class="bi bi-lightning-charge-fill me-2"></i>
+                WHAT WE BUILD
+            </span>
+
+            <h2>Practical AI Engineering in Action</h2>
+
+            <p>
+                Each project addresses a different problem and
+                demonstrates a practical application of Python
+                and Generative AI technologies.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            {% for task in tasks %}
+
+            <div class="col-md-6 col-lg-6">
+
+                <div class="project-card h-100">
+
+                    <div class="project-card-top">
+                        <span class="project-number">
+                            {{ task.number }}
+                        </span>
+
+                        <span class="project-status">
+                            <i class="bi bi-check-circle-fill me-1"></i>
+                            {{ task.status }}
+                        </span>
+                    </div>
+
+                    <div class="project-icon">
+                        {% if task.number == "01" %}
+                            <i class="bi bi-file-earmark-code"></i>
+                        {% elif task.number == "02" %}
+                            <i class="bi bi-search"></i>
+                        {% elif task.number == "03" %}
+                            <i class="bi bi-robot"></i>
+                        {% else %}
+                            <i class="bi bi-chat-dots"></i>
+                        {% endif %}
+                    </div>
+
+                    <span class="project-category">
+                        {{ task.category }}
+                    </span>
+
+                    <h3>{{ task.title }}</h3>
+
+                    <p>{{ task.description }}</p>
+
+                    <div class="technology-list">
+                        {% for technology in task.technologies[:4] %}
+                            <span>
+                                <i class="bi bi-check2 me-1"></i>
+                                {{ technology }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                    <a href="{{ url_for('task_detail', slug=task.slug) }}"
+                       class="project-link">
+                        Explore Project
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('tasks_page') }}"
+               class="btn btn-primary btn-lg">
+                View All Projects
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Developer Section -->
+<section class="developer-section section-padding">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <span class="section-eyebrow">
+                    <i class="bi bi-person-workspace me-2"></i>
+                    THE DEVELOPER
+                </span>
+
+                <h2>Technology with a Purpose.</h2>
+
+                <p>
+                    I am {{ profile.name }}, a Health Information
+                    Management Professional and technology enthusiast
+                    exploring how Python, data engineering and
+                    Generative AI can solve practical problems.
+                </p>
+
+                <p>
+                    This showcase reflects my continued development
+                    in AI engineering, intelligent automation and
+                    healthcare-focused technology.
+                </p>
+
+                <a href="{{ url_for('about') }}"
+                   class="btn btn-outline-light mt-3">
+                    Learn More About Me
+                    <i class="bi bi-arrow-up-right ms-2"></i>
+                </a>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="developer-info-card">
+
+                    <div class="developer-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <h4>{{ profile.name }}</h4>
+                    <p>{{ profile.title }}</p>
+
+                    <div class="developer-location">
+                        <i class="bi bi-geo-alt-fill me-2"></i>
+                        {{ profile.location }}
+                    </div>
+
+                    <div class="developer-socials mt-4">
+
+                        <a href="{{ profile.github }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="bi bi-github"></i>
+                            GitHub
+                        </a>
+
+                        <a href="{{ profile.linkedin }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="bi bi-linkedin"></i>
+                            LinkedIn
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Final Call to Action -->
+<section class="cta-section">
+    <div class="container text-center">
+
+        <i class="bi bi-rocket-takeoff-fill cta-icon"></i>
+
+        <h2>Explore the Possibilities of Generative AI</h2>
+
+        <p>
+            Discover the projects, technologies and ideas
+            behind this engineering journey.
+        </p>
+
+        <a href="{{ url_for('tasks_page') }}"
+           class="btn btn-light btn-lg mt-3">
+            Explore the Project Collection
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

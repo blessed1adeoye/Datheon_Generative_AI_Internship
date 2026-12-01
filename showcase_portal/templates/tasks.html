@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block title %}my Projects | {{ site.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="container">
+
+        <span class="section-eyebrow">
+            <i class="bi bi-grid-3x3-gap-fill me-2"></i>
+            PROJECT COLLECTION
+        </span>
+
+        <h1>My AI Engineering Projects</h1>
+
+        <p>
+            Explore four independent applications developed using
+            Python, Generative AI, LangChain and modern web technologies.
+        </p>
+
+        <div class="page-hero-meta">
+            <span>
+                <i class="bi bi-folder2-open me-2"></i>
+                {{ tasks|length }} Projects
+            </span>
+
+            <span>
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Development Completed
+            </span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Projects -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row g-4">
+
+            {% for task in tasks %}
+
+            <div class="col-lg-6">
+
+                <article class="project-card project-list-card h-100">
+
+                    <div class="project-card-top">
+
+                        <span class="project-number">
+                            TASK {{ task.number }}
+                        </span>
+
+                        <span class="project-status">
+                            <i class="bi bi-check-circle-fill me-1"></i>
+                            {{ task.status }}
+                        </span>
+
+                    </div>
+
+                    <div class="project-icon">
+                        {% if task.number == "01" %}
+                            <i class="bi bi-file-earmark-code"></i>
+                        {% elif task.number == "02" %}
+                            <i class="bi bi-search"></i>
+                        {% elif task.number == "03" %}
+                            <i class="bi bi-robot"></i>
+                        {% else %}
+                            <i class="bi bi-chat-dots"></i>
+                        {% endif %}
+                    </div>
+
+                    <span class="project-category">
+                        {{ task.category }}
+                    </span>
+
+                    <h2>{{ task.title }}</h2>
+
+                    <p>{{ task.description }}</p>
+
+                    <div class="project-framework">
+                        <i class="bi bi-window-stack me-2"></i>
+                        <strong>Framework:</strong> {{ task.framework }}
+                    </div>
+
+                    <div class="technology-list">
+                        {% for technology in task.technologies %}
+                            <span>
+                                <i class="bi bi-code-slash me-1"></i>
+                                {{ technology }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="project-card-footer">
+
+                        <span class="project-folder">
+                            <i class="bi bi-folder-fill me-2"></i>
+                            {{ task.folder }}
+                        </span>
+
+                        <a href="{{ url_for('task_detail', slug=task.slug) }}"
+                           class="project-link">
+                            View Details
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Project Architecture Note -->
+<section class="architecture-section section-padding">
+    <div class="container">
+
+        <div class="architecture-card">
+
+            <div class="architecture-icon">
+                <i class="bi bi-diagram-3-fill"></i>
+            </div>
+
+            <div>
+                <h3>Independent Projects. One Central Showcase.</h3>
+
+                <p>
+                    Each task maintains its own application,
+                    dependencies and architecture. This portal
+                    provides a unified place to explore all four
+                    projects without merging their codebases.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

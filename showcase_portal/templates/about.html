@@ -1,0 +1,314 @@
+
+{% extends "base.html" %}
+
+{% block title %}About | {{ site.name }}{% endblock %}
+
+{% block content %}
+
+<!-- About Hero -->
+<section class="page-hero">
+    <div class="container">
+
+        <span class="section-eyebrow">
+            <i class="bi bi-person-circle me-2"></i>
+            ABOUT THE DEVELOPER
+        </span>
+
+        <h1>Technology, Healthcare & Innovation</h1>
+
+        <p>
+            Discover the professional journey, technical interests
+            and vision behind the BGIE AI Innovation Hub.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- Developer Profile -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-4">
+
+                <div class="about-profile-card">
+
+                    <div class="about-profile-icon">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <h2>{{ profile.name }}</h2>
+
+                    <p>{{ profile.title }}</p>
+
+                    <div class="about-location">
+                        <i class="bi bi-geo-alt-fill me-2"></i>
+                        {{ profile.location }}
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+
+                        <a href="{{ profile.github }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="social-icon"
+                           aria-label="GitHub">
+                            <i class="bi bi-github"></i>
+                        </a>
+
+                        <a href="{{ profile.linkedin }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="social-icon"
+                           aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-8">
+
+                <span class="section-eyebrow">
+                    <i class="bi bi-person-workspace me-2"></i>
+                    PROFESSIONAL PROFILE
+                </span>
+
+                <h2>About the Developer</h2>
+
+                <p>
+                    I am {{ profile.name }}, a Health Information
+                    Management Professional with a growing focus
+                    on Python development, data engineering,
+                    analytics and Generative AI.
+                </p>
+
+                <p>
+                    My professional foundation is in healthcare
+                    information management, including clinical
+                    documentation, health records administration,
+                    clinical coding, healthcare data quality and
+                    information systems.
+                </p>
+
+                <p>
+                    I am particularly interested in applying
+                    technology to healthcare challenges through
+                    intelligent data systems, automation,
+                    analytics and AI-powered applications.
+                </p>
+
+                <p>
+                    The BGIE AI Innovation Hub presents practical
+                    projects that demonstrate my continuous
+                    learning and development in the Python and
+                    Generative AI ecosystem.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Professional Areas -->
+<section class="about-specialisations section-padding">
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">
+                <i class="bi bi-diagram-3-fill me-2"></i>
+                AREAS OF INTEREST
+            </span>
+
+            <h2>Professional & Technical Focus</h2>
+
+            <p>
+                Connecting healthcare knowledge with modern
+                software, data and artificial intelligence.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="specialisation-card">
+                    <i class="bi bi-hospital"></i>
+                    <h4>Health Information Management</h4>
+                    <p>
+                        Managing, organising, coding and maintaining
+                        healthcare information for effective
+                        healthcare delivery.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="specialisation-card">
+                    <i class="bi bi-heart-pulse"></i>
+                    <h4>Health Informatics</h4>
+                    <p>
+                        Applying information systems and digital
+                        technologies to healthcare information
+                        management and delivery.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="specialisation-card">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <h4>Health Data Analytics</h4>
+                    <p>
+                        Transforming healthcare data into meaningful
+                        insights that support reporting,
+                        monitoring and decision-making.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="specialisation-card">
+                    <i class="bi bi-database-gear"></i>
+                    <h4>Data Engineering</h4>
+                    <p>
+                        Building data pipelines, processing systems
+                        and structured data workflows.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="specialisation-card">
+                    <i class="bi bi-code-slash"></i>
+                    <h4>Python Development</h4>
+                    <p>
+                        Developing applications, APIs, automation
+                        tools and backend systems with Python.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="specialisation-card">
+                    <i class="bi bi-robot"></i>
+                    <h4>Generative AI & LLM Engineering</h4>
+                    <p>
+                        Exploring language models, RAG,
+                        AI agents, prompt engineering and
+                        intelligent application development.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Internship -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="internship-card">
+
+            <div class="internship-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <span class="section-eyebrow">
+                PROFESSIONAL DEVELOPMENT
+            </span>
+
+            <h2>Python + Generative AI & LangChain Internship</h2>
+
+            <p>
+                This project collection was developed as part of
+                the Datheon Python and Generative AI & LangChain
+                Internship, Batch 01.
+            </p>
+
+            <p>
+                The internship provides a practical learning
+                environment for building applications with
+                Python, language models, LangChain, retrieval
+                systems, AI agents and conversational interfaces.
+            </p>
+
+            <div class="internship-highlights">
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Structured AI Extraction
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Retrieval-Augmented Generation
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Multi-Tool AI Agents
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Generative AI Chatbots
+                </span>
+
+            </div>
+
+            <a href="{{ url_for('tasks_page') }}"
+               class="btn btn-primary mt-4">
+                <i class="bi bi-grid-fill me-2"></i>
+                Explore Internship Projects
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Organisation -->
+<section class="organisation-section section-padding">
+    <div class="container text-center">
+
+        <div class="organisation-icon">
+            <i class="bi bi-buildings-fill"></i>
+        </div>
+
+        <span class="section-eyebrow">
+            THE ORGANISATION
+        </span>
+
+        <h2>{{ site.organisation }}</h2>
+
+        <p>
+            BGIE represents an innovation-focused technology
+            initiative exploring software development,
+            data solutions, healthcare technology and
+            artificial intelligence.
+        </p>
+
+        <p class="organisation-tagline">
+            Building useful technology. Creating intelligent solutions.
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,367 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ about.heading }} | {{ site.name }}{% endblock %}
+
+{% block content %}
+
+<!-- ======================================================
+     ABOUT HERO
+====================================================== -->
+
+<section class="container py-5">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-4 text-center">
+
+            <div class="about-profile-wrapper">
+
+                <img
+                    src="{{ url_for('static', filename=about.profile.profile_image) }}"
+                    alt="{{ about.profile.name }}"
+                    class="img-fluid rounded-circle shadow"
+                    style="
+                        width: 280px;
+                        height: 280px;
+                        object-fit: cover;
+                        border: 6px solid white;
+                    "
+                >
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <p class="text-uppercase fw-semibold text-primary mb-2">
+                {{ about.eyebrow }}
+            </p>
+
+            <h1 class="display-4 fw-bold mb-3">
+                {{ about.heading }}
+            </h1>
+
+            <h2 class="h4 text-secondary mb-4">
+                {{ about.subheading }}
+            </h2>
+
+            <h3 class="h3 fw-bold mb-2">
+                {{ about.profile.name }}
+            </h3>
+
+            <p class="lead text-primary fw-semibold">
+                {{ about.profile.professional_title }}
+            </p>
+
+            <p class="text-secondary">
+                {{ about.profile.short_bio }}
+            </p>
+
+            <div class="mt-4">
+
+                <p class="text-secondary mb-2">
+                    <i class="bi bi-geo-alt me-2"></i>
+                    {{ about.profile.location }}
+                </p>
+
+                <p class="text-secondary mb-0">
+                    <i class="bi bi-building me-2"></i>
+                    {{ about.profile.role }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     PROFESSIONAL PROFILE
+====================================================== -->
+
+<section class="bg-light py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-10">
+
+                <div class="mb-4">
+
+                    <p class="text-uppercase text-primary fw-semibold small">
+                        {{ about.section_eyebrows.profile }}
+                    </p>
+
+                    <h2 class="fw-bold">
+                        {{ about.section_headings.profile }}
+                    </h2>
+
+                </div>
+
+                <div
+                    class="fs-5 text-secondary"
+                    style="white-space: pre-line; line-height: 1.9;"
+                >{{ about.profile.professional_summary }}</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     PROFESSIONAL EXPERIENCE
+====================================================== -->
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <p class="text-uppercase text-primary fw-semibold small">
+            {{ about.section_eyebrows.experience }}
+        </p>
+
+        <h2 class="fw-bold">
+            {{ about.section_headings.experience }}
+        </h2>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            {% for experience in about.experience %}
+
+            <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+
+                        <div>
+
+                            <h3 class="h4 fw-bold mb-2">
+                                {{ experience.position }}
+                            </h3>
+
+                            <p class="text-primary fw-semibold mb-2">
+                                <i class="bi bi-building me-2"></i>
+                                {{ experience.organisation }}
+                            </p>
+
+                            <p class="text-secondary small mb-0">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                {{ experience.location }}
+                            </p>
+
+                        </div>
+
+                        <div class="flex-shrink-0">
+
+                            <span class="badge text-bg-light border px-3 py-2">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                {{ experience.start_date }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div
+                        class="text-secondary"
+                        style="white-space: pre-line; line-height: 1.8;"
+                    >{{ experience.description }}</div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     PROFESSIONAL SPECIALISATIONS
+====================================================== -->
+
+<section class="bg-light py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <p class="text-uppercase text-primary fw-semibold small">
+                {{ about.section_eyebrows.specialisations }}
+            </p>
+
+            <h2 class="fw-bold">
+                {{ about.section_headings.specialisations }}
+            </h2>
+
+            <p
+                class="text-secondary mt-3 mx-auto"
+                style="max-width: 700px;"
+            >
+                {{ about.section_descriptions.specialisations }}
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for item in about.specialisations %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card h-100 border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-3">
+
+                            <span class="badge rounded-pill text-bg-primary px-3 py-2">
+                                {{ "%02d"|format(loop.index) }}
+                            </span>
+
+                        </div>
+
+                        <h3 class="h5 fw-bold mb-3">
+                            {{ item.title }}
+                        </h3>
+
+                        <p
+                            class="text-secondary mb-0"
+                            style="line-height: 1.8;"
+                        >
+                            {{ item.description }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     PROFESSIONAL INTERESTS
+====================================================== -->
+
+<section class="container py-5">
+
+    <div class="text-center mb-4">
+
+        <p class="text-uppercase text-primary fw-semibold small">
+            {{ about.section_eyebrows.interests }}
+        </p>
+
+        <h2 class="fw-bold">
+            {{ about.section_headings.interests }}
+        </h2>
+
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+
+        {% for interest in about.interests %}
+
+        <span class="badge rounded-pill text-bg-primary px-3 py-2">
+            {{ interest }}
+        </span>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     PROFESSIONAL VISION
+====================================================== -->
+
+<section class="bg-light py-5">
+
+    <div class="container text-center">
+
+        <div class="mx-auto" style="max-width: 850px;">
+
+            <p class="text-uppercase text-primary fw-semibold small">
+                {{ about.section_eyebrows.vision }}
+            </p>
+
+            <h2 class="fw-bold mb-4">
+                {{ about.vision_heading }}
+            </h2>
+
+            <div
+                class="fs-5 text-secondary"
+                style="white-space: pre-line; line-height: 1.9;"
+            >{{ about.vision }}</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     BGIE ORGANISATION
+====================================================== -->
+
+<section class="container py-5">
+
+    <div class="row justify-content-center text-center">
+
+        <div class="col-lg-9">
+
+            <p class="text-uppercase text-primary fw-semibold small">
+                {{ about.section_eyebrows.organisation }}
+            </p>
+
+            <h2 class="fw-bold mb-4">
+                {{ about.organisation_heading }}
+            </h2>
+
+            <h3 class="h3 text-primary fw-bold mb-3">
+                {{ about.profile.organisation }}
+            </h3>
+
+            <div
+                class="fs-5 text-secondary"
+                style="white-space: pre-line; line-height: 1.9;"
+            >{{ about.organisation_description }}</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

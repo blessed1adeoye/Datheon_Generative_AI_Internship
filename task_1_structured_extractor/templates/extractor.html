@@ -1,0 +1,335 @@
+
+{% extends "base.html" %}
+
+{% block title %}Extractor | BGIE™ Structured AI Extraction Studio{% endblock %}
+
+{% block content %}
+
+<section class="extractor-page">
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <div class="extractor-header">
+
+            <div>
+                <div class="section-eyebrow">BGIE™ AI EXTRACTION STUDIO</div>
+
+                <h1>Document <span class="gradient-text">Extractor</span></h1>
+
+                <p>
+                    Transform unstructured document text into
+                    validated, structured information using Google Gemini.
+                </p>
+            </div>
+
+            <div class="engine-status">
+                <span class="status-dot"></span>
+                AI ENGINE AVAILABLE
+            </div>
+
+        </div>
+
+
+        <!-- EXTRACTION WORKSPACE -->
+        <div class="row g-4">
+
+            <!-- INPUT PANEL -->
+            <div class="col-lg-6">
+
+                <div class="workspace-card">
+
+                    <div class="workspace-heading">
+
+                        <div>
+                            <span class="panel-step">STEP 01</span>
+                            <h3>Document Input</h3>
+                            <p>Choose a document type and provide its text.</p>
+                        </div>
+
+                        <div class="panel-icon">01</div>
+
+                    </div>
+
+
+                    <form id="extractionForm">
+
+                        <!-- DOCUMENT TYPE -->
+                        <div class="mb-4">
+
+                            <label for="documentType" class="form-label">
+                                Document Type
+                            </label>
+
+                            <select class="form-select"
+                                    id="documentType"
+                                    name="document_type"
+                                    required>
+
+                                <option value="invoice">Invoice</option>
+                                <option value="resume">Résumé</option>
+
+                            </select>
+
+                            <div class="form-text">
+                                Select the document schema to use for extraction.
+                            </div>
+
+                        </div>
+
+
+                        <!-- DOCUMENT TEXT -->
+                        <div class="mb-3">
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <label for="documentText" class="form-label">
+                                    Document Content
+                                </label>
+
+                                <span class="character-counter"
+                                      id="characterCount">
+                                    0 characters
+                                </span>
+
+                            </div>
+
+                            <textarea
+                                class="form-control document-textarea"
+                                id="documentText"
+                                name="document_text"
+                                rows="15"
+                                maxlength="100000"
+                                placeholder="Paste your invoice or résumé text here..."
+                                required></textarea>
+
+                            <div class="form-text">
+                                Paste plain text from your document.
+                                Maximum 100,000 characters.
+                            </div>
+
+                        </div>
+
+
+                        <!-- QUICK ACTIONS -->
+                        <div class="input-actions mb-4">
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    id="loadSampleButton">
+                                Load Sample Document
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    id="clearInputButton">
+                                Clear Input
+                            </button>
+
+                        </div>
+
+
+                        <!-- SUBMIT -->
+                        <button type="submit"
+                                class="btn btn-brand btn-lg w-100"
+                                id="extractButton">
+
+                            <span id="extractButtonText">
+                                Extract Document Information
+                            </span>
+
+                            <span aria-hidden="true">&rarr;</span>
+
+                        </button>
+
+                    </form>
+
+                    <!-- INPUT NOTICE -->
+                    <div class="privacy-notice mt-4">
+                        <strong>Important:</strong>
+                        Only submit documents you are authorised to process.
+                        Avoid submitting sensitive personal or financial
+                        information in public demonstrations.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULTS PANEL -->
+            <div class="col-lg-6">
+
+                <div class="workspace-card results-card">
+
+                    <div class="workspace-heading">
+
+                        <div>
+                            <span class="panel-step">STEP 02</span>
+                            <h3>Extraction Results</h3>
+                            <p>Validated information will appear here.</p>
+                        </div>
+
+                        <div class="panel-icon">02</div>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <div id="extractionStatus"
+                         class="extraction-status"
+                         role="status"
+                         aria-live="polite">
+
+                        <div class="empty-result-icon">
+                            <span>JSON</span>
+                        </div>
+
+                        <h4>Ready for Extraction</h4>
+
+                        <p>
+                            Submit a document to generate its
+                            structured information.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESULTS -->
+                    <div id="resultContainer" hidden>
+
+                        <div class="result-toolbar">
+
+                            <div>
+                                <span class="result-label">EXTRACTION STATUS</span>
+                                <div class="result-validity">
+                                    <span class="status-dot"></span>
+                                    Successfully Validated
+                                </div>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    id="copyJsonButton">
+                                Copy JSON
+                            </button>
+
+                        </div>
+
+
+                        <!-- STRUCTURED DATA -->
+                        <div class="structured-result">
+
+                            <h5>Structured Information</h5>
+
+                            <div id="structuredData"></div>
+
+                        </div>
+
+
+                        <!-- JSON PREVIEW -->
+                        <div class="json-result mt-4">
+
+                            <div class="json-header">
+
+                                <div>
+                                    <span class="result-label">OUTPUT FORMAT</span>
+                                    <h5>JSON Preview</h5>
+                                </div>
+
+                                <span class="json-badge">APPLICATION/JSON</span>
+
+                            </div>
+
+                            <pre id="jsonOutput"><code>{}</code></pre>
+
+                        </div>
+
+
+                        <!-- DOWNLOAD -->
+                        <button type="button"
+                                class="btn btn-brand w-100 mt-4"
+                                id="downloadJsonButton">
+
+                            Download JSON Result
+                            <span aria-hidden="true">&darr;</span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- ERROR -->
+                    <div id="errorContainer"
+                         class="alert alert-danger mt-3"
+                         role="alert"
+                         hidden>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROCESSING PIPELINE -->
+        <div class="pipeline-summary mt-5">
+
+            <div class="pipeline-heading">
+                <span class="section-eyebrow">PROCESSING PIPELINE</span>
+                <h3>How Your Document Is Processed</h3>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-6 col-md-3">
+                    <div class="pipeline-step">
+                        <span>01</span>
+                        <strong>Input</strong>
+                        <small>Document text</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="pipeline-step">
+                        <span>02</span>
+                        <strong>Gemini</strong>
+                        <small>AI extraction</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="pipeline-step">
+                        <span>03</span>
+                        <strong>Pydantic</strong>
+                        <small>Schema validation</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="pipeline-step">
+                        <span>04</span>
+                        <strong>JSON</strong>
+                        <small>Structured output</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    // Pass the Flask endpoint to the frontend application.
+    window.BGIE_EXTRACTION_ENDPOINT = "{{ url_for('extract') }}";
+    window.BGIE_DOWNLOAD_ENDPOINT = "{{ url_for('download_result') }}";
+</script>
+{% endblock %}

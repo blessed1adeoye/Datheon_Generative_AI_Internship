@@ -1,0 +1,487 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | BGIE™ Structured AI Extraction Studio{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    AI-POWERED DOCUMENT INTELLIGENCE
+                </div>
+
+                <h1 class="hero-title">
+                    Turn Unstructured Documents Into
+                    <span class="gradient-text">Structured Intelligence.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Extract meaningful information from invoices and résumés
+                    using Google Gemini, structured prompting and Pydantic
+                    validation. Transform ordinary document text into
+                    reliable, machine-readable JSON.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="{{ url_for('extractor_page') }}"
+                       class="btn btn-brand btn-lg">
+                        Launch Extraction Studio
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <a href="#about" class="btn btn-outline-light btn-lg">
+                        Explore Project
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+                    <span><i class="trust-check">✓</i> Structured extraction</span>
+                    <span><i class="trust-check">✓</i> Pydantic validation</span>
+                    <span><i class="trust-check">✓</i> JSON output</span>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+                    <div class="visual-card">
+
+                        <div class="visual-card-header">
+                            <div>
+                                <span class="visual-label">EXTRACTION PREVIEW</span>
+                                <h5>Document Intelligence</h5>
+                            </div>
+
+                            <span class="visual-status">
+                                <span class="status-dot"></span>
+                                READY
+                            </span>
+                        </div>
+
+                        <div class="document-preview">
+                            <div class="document-icon">DOC</div>
+
+                            <div>
+                                <strong>sample_invoice.txt</strong>
+                                <small>Unstructured document</small>
+                            </div>
+
+                            <span class="document-type">INPUT</span>
+                        </div>
+
+                        <div class="process-line">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="processing-box">
+                            <div class="processing-icon">AI</div>
+
+                            <div>
+                                <strong>Gemini Extraction Engine</strong>
+                                <small>Prompt engineering + structured output</small>
+                            </div>
+                        </div>
+
+                        <div class="result-preview">
+
+                            <div class="result-heading">
+                                <span>VALIDATED JSON</span>
+                                <span class="result-success">✓ VALID</span>
+                            </div>
+
+                            <pre>{
+  "document_type": "invoice",
+  "invoice_number": "INV-001",
+  "vendor_name": "Example Ltd",
+  "currency": "NGN",
+  "total": 125000.00,
+  "line_items": []
+}</pre>
+
+                        </div>
+
+                        <div class="visual-card-footer">
+                            <span>Gemini</span>
+                            <span>→</span>
+                            <span>Pydantic</span>
+                            <span>→</span>
+                            <span>JSON</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROJECT OVERVIEW -->
+<section class="section-padding" id="about">
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">PROJECT OVERVIEW</span>
+
+            <h2>
+                Intelligent Extraction.
+                <span class="gradient-text">Structured Results.</span>
+            </h2>
+
+            <p>
+                A Python-based Generative AI application that converts
+                unstructured document content into validated structured data.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">01</div>
+                    <h4>Document Understanding</h4>
+                    <p>
+                        Analyse document text and identify relevant information
+                        without inventing missing details.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">02</div>
+                    <h4>Structured Prompt Pipeline</h4>
+                    <p>
+                        Use carefully designed prompts and Gemini's structured
+                        JSON response capability to organise extracted data.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">03</div>
+                    <h4>Data Validation</h4>
+                    <p>
+                        Validate generated output with Pydantic models before
+                        presenting the final structured information.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SUPPORTED DOCUMENTS -->
+<section class="section-padding alternate-section" id="documents">
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">SUPPORTED DOCUMENTS</span>
+
+            <h2>One Extraction Engine. Two Document Types.</h2>
+
+            <p>
+                Select a supported document type and let the extraction
+                pipeline identify its important information.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-6">
+
+                <div class="document-card">
+
+                    <div class="document-card-icon invoice-icon">
+                        <i class="bi bi-receipt"></i>
+                        INV
+                    </div>
+
+                    <h3>Invoice Extraction</h3>
+
+                    <p>
+                        Identify financial and transactional information
+                        from invoice documents.
+                    </p>
+
+                    <ul>
+                        <li>Invoice number and dates</li>
+                        <li>Vendor and customer information</li>
+                        <li>Currency, subtotal, tax and total</li>
+                        <li>Line items, quantities and prices</li>
+                        <li>Missing fields and additional notes</li>
+                    </ul>
+
+                    <a href="{{ url_for('extractor_page') }}?type=invoice"
+                       class="text-link">
+                        Extract invoice information &rarr;
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="document-card">
+
+                    <div class="document-card-icon resume-icon">
+                        CV
+                    </div>
+
+                    <h3>Résumé Extraction</h3>
+
+                    <p>
+                        Convert résumé content into organised professional
+                        profile information.
+                    </p>
+
+                    <ul>
+                        <li>Personal and contact information</li>
+                        <li>Professional summary and skills</li>
+                        <li>Employment history and responsibilities</li>
+                        <li>Education and qualifications</li>
+                        <li>Certifications and missing fields</li>
+                    </ul>
+
+                    <a href="{{ url_for('extractor_page') }}?type=resume"
+                       class="text-link">
+                        Extract résumé information &rarr;
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WORKFLOW -->
+<section class="section-padding" id="workflow">
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">HOW IT WORKS</span>
+
+            <h2>From Raw Text to Validated JSON</h2>
+
+            <p>
+                A structured processing pipeline designed to make
+                document information extraction reliable and consistent.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-3">
+                <div class="workflow-card">
+                    <span class="workflow-number">01</span>
+                    <h5>Input</h5>
+                    <p>Provide the invoice or résumé text.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="workflow-card">
+                    <span class="workflow-number">02</span>
+                    <h5>Prompt</h5>
+                    <p>Build a document-specific extraction prompt.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="workflow-card">
+                    <span class="workflow-number">03</span>
+                    <h5>Extract</h5>
+                    <p>Generate structured JSON with Google Gemini.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="workflow-card">
+                    <span class="workflow-number">04</span>
+                    <h5>Validate</h5>
+                    <p>Validate the response with Pydantic.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TECHNOLOGY STACK -->
+<section class="section-padding alternate-section" id="technology">
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">TECHNOLOGY STACK</span>
+
+            <h2>Built with Python and Generative AI</h2>
+
+            <p>
+                Combining modern AI capabilities with structured data
+                validation and reliable backend development.
+            </p>
+
+        </div>
+
+        <div class="technology-list">
+
+            <span class="technology-chip">Python 3.12</span>
+            <span class="technology-chip">Google Gemini</span>
+            <span class="technology-chip">Google Gen AI SDK</span>
+            <span class="technology-chip">Pydantic</span>
+            <span class="technology-chip">Flask</span>
+            <span class="technology-chip">Bootstrap 5</span>
+            <span class="technology-chip">HTML5</span>
+            <span class="technology-chip">CSS3</span>
+            <span class="technology-chip">JavaScript</span>
+            <span class="technology-chip">JSON</span>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ARCHITECTURE -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">SYSTEM ARCHITECTURE</span>
+
+            <h2>How the Components Work Together</h2>
+
+        </div>
+
+        <div class="architecture-flow">
+
+            <div class="architecture-node">
+                <strong>Web Interface</strong>
+                <small>Flask + HTML + Bootstrap</small>
+            </div>
+
+            <div class="architecture-arrow">↓</div>
+
+            <div class="architecture-node">
+                <strong>Extraction Controller</strong>
+                <small>Document type and input handling</small>
+            </div>
+
+            <div class="architecture-arrow">↓</div>
+
+            <div class="architecture-node">
+                <strong>Gemini Extraction Engine</strong>
+                <small>Prompt engineering and JSON generation</small>
+            </div>
+
+            <div class="architecture-arrow">↓</div>
+
+            <div class="architecture-node">
+                <strong>Pydantic Validation</strong>
+                <small>InvoiceData and ResumeData schemas</small>
+            </div>
+
+            <div class="architecture-arrow">↓</div>
+
+            <div class="architecture-node architecture-final">
+                <strong>Structured JSON Output</strong>
+                <small>Validated information and downloadable results</small>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- RESPONSIBLE AI -->
+<section class="section-padding alternate-section">
+    <div class="container">
+
+        <div class="responsible-card">
+
+            <div>
+                <span class="section-eyebrow">RESPONSIBLE AI</span>
+
+                <h2>Accuracy, Validation and Transparency</h2>
+
+                <p>
+                    The extraction pipeline is instructed to use only
+                    information supported by the supplied document.
+                    Unavailable optional fields are represented as null,
+                    missing list information as empty arrays, and important
+                    missing information is identified explicitly.
+                </p>
+            </div>
+
+            <div class="responsible-points">
+                <span>✓ No intentional fabrication</span>
+                <span>✓ Schema-based validation</span>
+                <span>✓ Missing-field identification</span>
+                <span>✓ Document input treated as untrusted</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+<section class="cta-section">
+    <div class="container text-center">
+
+        <span class="section-eyebrow">READY TO EXPLORE?</span>
+
+        <h2>Transform Your Documents Into Structured Data.</h2>
+
+        <p>
+            Experience the BGIE™ Structured AI Extraction Studio.
+        </p>
+
+        <a href="{{ url_for('extractor_page') }}"
+           class="btn btn-brand btn-lg">
+            Launch Extraction Studio &rarr;
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

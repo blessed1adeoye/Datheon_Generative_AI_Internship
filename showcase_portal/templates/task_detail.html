@@ -1,0 +1,296 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ task.title }} | {{ site.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Project Hero -->
+<section class="page-hero project-detail-hero">
+    <div class="container">
+
+        <a href="{{ url_for('tasks_page') }}" class="back-link">
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to All Projects
+        </a>
+
+        <div class="mt-4">
+
+            <span class="section-eyebrow">
+                <i class="bi bi-code-square me-2"></i>
+                TASK {{ task.number }} · {{ task.category }}
+            </span>
+
+            <h1>{{ task.title }}</h1>
+
+            <p>{{ task.description }}</p>
+
+            <div class="page-hero-meta">
+
+                <span>
+                    <i class="bi bi-window-stack me-2"></i>
+                    {{ task.framework }}
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    {{ task.status }}
+                </span>
+
+                <span>
+                    <i class="bi bi-folder2 me-2"></i>
+                    {{ task.folder }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Project Overview -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <!-- Main Project Information -->
+            <div class="col-lg-8">
+
+                <div class="detail-section">
+
+                    <span class="section-eyebrow">
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        PROJECT OVERVIEW
+                    </span>
+
+                    <h2>About This Project</h2>
+
+                    <p>{{ task.description }}</p>
+
+                </div>
+
+
+                <!-- Problem -->
+                <div class="detail-section">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon problem-icon">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </div>
+
+                        <h3>The Problem</h3>
+                    </div>
+
+                    <p>{{ task.problem }}</p>
+
+                </div>
+
+
+                <!-- Solution -->
+                <div class="detail-section">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon solution-icon">
+                            <i class="bi bi-lightbulb-fill"></i>
+                        </div>
+
+                        <h3>The Solution</h3>
+                    </div>
+
+                    <p>{{ task.solution }}</p>
+
+                </div>
+
+
+                <!-- Features -->
+                <div class="detail-section">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon feature-icon">
+                            <i class="bi bi-stars"></i>
+                        </div>
+
+                        <h3>Key Features</h3>
+                    </div>
+
+                    <div class="feature-list">
+
+                        {% for feature in task.features %}
+
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>{{ feature }}</span>
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Technologies -->
+                <div class="detail-section">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon technology-icon">
+                            <i class="bi bi-cpu-fill"></i>
+                        </div>
+
+                        <h3>Technologies Used</h3>
+                    </div>
+
+                    <div class="technology-list detail-technologies">
+
+                        {% for technology in task.technologies %}
+
+                        <span>
+                            <i class="bi bi-code-slash me-1"></i>
+                            {{ technology }}
+                        </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Project Sidebar -->
+            <div class="col-lg-4">
+
+                <aside class="project-sidebar">
+
+                    <div class="sidebar-card">
+
+                        <h4>
+                            <i class="bi bi-clipboard-data me-2"></i>
+                            Project Information
+                        </h4>
+
+                        <div class="sidebar-information">
+
+                            <div class="sidebar-info-item">
+                                <span>Project Number</span>
+                                <strong>Task {{ task.number }}</strong>
+                            </div>
+
+                            <div class="sidebar-info-item">
+                                <span>Category</span>
+                                <strong>{{ task.category }}</strong>
+                            </div>
+
+                            <div class="sidebar-info-item">
+                                <span>Framework</span>
+                                <strong>{{ task.framework }}</strong>
+                            </div>
+
+                            <div class="sidebar-info-item">
+                                <span>Development Status</span>
+                                <strong class="text-success">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    {{ task.status }}
+                                </strong>
+                            </div>
+
+                            <div class="sidebar-info-item">
+                                <span>Project Directory</span>
+                                <strong class="folder-name">
+                                    {{ task.folder }}
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sidebar-card sidebar-developer-card">
+
+                        <div class="sidebar-developer-icon">
+                            <i class="bi bi-person-workspace"></i>
+                        </div>
+
+                        <h4>Developed By</h4>
+
+                        <p class="developer-name">
+                            {{ profile.name }}
+                        </p>
+
+                        <p class="developer-title">
+                            {{ profile.title }}
+                        </p>
+
+                        <div class="d-grid gap-2">
+
+                            <a href="{{ profile.github }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-light">
+                                <i class="bi bi-github me-2"></i>
+                                GitHub Profile
+                            </a>
+
+                            <a href="{{ profile.linkedin }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-light">
+                                <i class="bi bi-linkedin me-2"></i>
+                                LinkedIn Profile
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Other Projects -->
+<section class="related-projects section-padding">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">
+                <i class="bi bi-collection-fill me-2"></i>
+                CONTINUE EXPLORING
+            </span>
+
+            <h2>Discover More Projects</h2>
+
+            <p>
+                Explore the other applications in this AI engineering
+                project collection.
+            </p>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="{{ url_for('tasks_page') }}"
+               class="btn btn-primary btn-lg">
+                <i class="bi bi-grid-fill me-2"></i>
+                View All Projects
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
