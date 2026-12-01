@@ -12,5 +12,22 @@ __pycache__/
 venv/
 .venv/
 
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Build artefacts
+build/
+dist/
+*.egg-info/
+
 # Editor settings
 .vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

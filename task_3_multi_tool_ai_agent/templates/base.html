@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BGIE Healthcare AI Agent{% endblock %}</title>
+
+    <meta name="description" content="BGIE Healthcare Multi-Tool AI Agent — an intelligent assistant for healthcare knowledge and mathematical calculations.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bgie-navbar">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+                BGIE<span class="brand-dot">.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('chat_page') }}">AI Assistant</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-brand btn-sm px-4"
+                           href="{{ url_for('chat_page') }}">
+                            Get Started
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bgie-footer">
+        <div class="container text-center">
+            <p class="mb-2 fw-semibold">
+                BGIE™ Healthcare Multi-Tool AI Agent
+            </p>
+
+            <p class="small mb-1">
+                Developed by Omobuwa Blessed Adeoye
+            </p>
+
+            <p class="small mb-0">
+                Blessedera GlowTechies Innovative Enterprises™
+            </p>
+
+            <p class="footer-copy mt-3 mb-0">
+                &copy; 2026 BGIE. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

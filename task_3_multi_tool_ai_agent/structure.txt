@@ -1,0 +1,89 @@
+task_3_multi_tool_ai_agent/
+│
+├── app/
+│   ├── __init__.py
+│   ├── agent.py
+│   └── prompts.py
+│
+├── api/
+│   ├── __init__.py
+│   └── flask_app.py
+│
+├── templates/
+│   ├── base.html
+│   └── chat.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── chat.js
+│
+├── knowledge_base/
+├── tools/
+├── main.py
+├── requirements.txt
+└── README.md
+
+
+
+(venv) C:\Users\HP\Desktop\bgt\2026\Apps\November\Datheon_Generative_AI_Internship\task_3_multi_tool_ai_agent>tree /F
+Folder PATH listing
+Volume serial number is C038-477F
+C:.
+│   .env
+│   .env.example
+│   .gitignore
+│   main.py
+│   README.md
+│   requirements.txt
+│   structure.txt
+│   
+├───api
+│   │   flask_app.py
+│   │   __init__.py
+│   │   
+│   └───__pycache__
+│           flask_app.cpython-312.pyc
+│           __init__.cpython-312.pyc
+│           
+├───app
+│   │   agent.py
+│   │   prompts.py
+│   │   __init__.py
+│   │   
+│   └───__pycache__
+│           agent.cpython-312.pyc
+│           prompts.cpython-312.pyc
+│           __init__.cpython-312.pyc
+│           
+├───knowledge_base
+│       healthcare_knowledge.txt
+│       
+├───static
+│   ├───css
+│   │       style.css
+│   │       
+│   └───js
+│           chat.js
+│           
+├───templates
+│       base.html
+│       chat.html
+│       index.html
+│       
+├───tools
+│   │   calculator.py
+│   │   knowledge_search.py
+│   │   __init__.py
+│   │   
+│   └───__pycache__
+│           calculator.cpython-312.pyc
+│           knowledge_search.cpython-312.pyc
+│           __init__.cpython-312.pyc
+│           
+└───__pycache__
+        main.cpython-312.pyc
+        
+
+(venv) C:\Users\HP\Desktop\bgt\2026\Apps\November\Datheon_Generative_AI_Internship\task_3_multi_tool_ai_agent>

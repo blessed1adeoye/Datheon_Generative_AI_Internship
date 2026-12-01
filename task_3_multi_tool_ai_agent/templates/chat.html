@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}BGIE | AI Assistant{% endblock %}
+
+{% block content %}
+
+<section class="chat-page">
+    <div class="container py-5">
+
+        <div class="chat-heading text-center mb-4">
+            <span class="section-label">BGIE INTELLIGENT ASSISTANT</span>
+            <h1 class="mt-3">Healthcare AI Assistant</h1>
+            <p>Ask questions, explore healthcare knowledge or perform calculations.</p>
+        </div>
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="assistant-avatar">✦</div>
+
+                    <div>
+                        <h5 class="mb-1">BGIE Healthcare AI</h5>
+                        <span class="assistant-status">
+                            <span class="status-dot"></span>
+                            AI Assistant
+                        </span>
+                    </div>
+                </div>
+
+                <button class="btn btn-sm btn-outline-light"
+                        id="clearChat"
+                        type="button">
+                    Clear chat
+                </button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"
+                 aria-live="polite">
+
+                <div class="message-row assistant-row">
+                    <div class="message-avatar">✦</div>
+
+                    <div class="message-content">
+                        <div class="message-bubble assistant-bubble">
+                            <p class="mb-2">
+                                Hello! Welcome to the
+                                <strong>BGIE™ Healthcare Multi-Tool AI Agent.</strong>
+                            </p>
+
+                            <p class="mb-0">
+                                I'm here to help you with Health Information
+                                Management, healthcare knowledge, mathematical
+                                calculations and general questions.
+                            </p>
+                        </div>
+
+                        <small class="message-time">BGIE AI Assistant</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="suggestion-area" id="suggestionArea">
+                <p class="suggestion-label">TRY ASKING</p>
+
+                <div class="suggestion-buttons">
+                    <button class="suggestion-btn" type="button"
+                            data-question="What is Health Information Management?">
+                        What is HIM?
+                    </button>
+
+                    <button class="suggestion-btn" type="button"
+                            data-question="What are the six dimensions of healthcare data quality?">
+                        Healthcare data quality
+                    </button>
+
+                    <button class="suggestion-btn" type="button"
+                            data-question="Calculate 15% of 240000.">
+                        Calculate 15% of 240000
+                    </button>
+                </div>
+            </div>
+
+            <form class="chat-input-area" id="chatForm">
+
+                <textarea
+                    id="questionInput"
+                    class="chat-input"
+                    placeholder="Ask BGIE anything..."
+                    rows="1"
+                    maxlength="2000"
+                    required
+                    aria-label="Your question"></textarea>
+
+                <button class="send-button" type="submit"
+                        id="sendButton"
+                        aria-label="Send message">
+                    <span id="sendButtonText">Send</span>
+                    <span id="sendSpinner"
+                          class="spinner-border spinner-border-sm d-none"
+                          aria-hidden="true"></span>
+                </button>
+
+            </form>
+
+            <div class="chat-disclaimer">
+                AI-generated responses may contain errors.
+                Verify important healthcare information with authoritative sources.
+            </div>
+
+        </div>
+
+        <div class="chat-credit text-center mt-4">
+            Developed by <strong>Omobuwa Blessed Adeoye</strong>
+            <br>
+            <span>Blessedera GlowTechies Innovative Enterprises™</span>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
