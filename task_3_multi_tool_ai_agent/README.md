@@ -376,4 +376,15 @@ No broken requirements found.
 
 ---
 
-*Built to demonstrate practical applications of Generative AI, LangChain agents, Python tool integration and healthcare information technology.*
+*Built to demonstrate practical applications of Generative AI, LangChain agents, Python tool integration and healthcare information technology.*task_4_streamlit_chatbot/
+│
+├── .streamlit/
+├── app/
+│   ├── __init__.py
+│   └── chatbot.py
+│
+├── streamlit_app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+└── .gitignore

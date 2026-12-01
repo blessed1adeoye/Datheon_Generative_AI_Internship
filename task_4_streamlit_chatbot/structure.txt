@@ -1,0 +1,33 @@
+task_4_streamlit_chatbot/
+│
+├── .streamlit/
+├── interface/
+│   ├── __init__.py
+│   └── chatbot.py
+│
+├── streamlit_app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+└── .gitignore
+
+
+
+(venv) C:\Users\HP\Desktop\bgt\2026\Apps\November\Datheon_Generative_AI_Internship\task_4_streamlit_chatbot>tree /F
+Folder PATH listing
+Volume serial number is C038-477F
+C:.
+│   .env.example
+│   .gitignore
+│   README.md
+│   requirements.txt
+│   streamlit_app.py
+│   structure.txt
+│   
+├───.streamlit
+└───interface
+        chatbot.py
+        __init__.py
+        
+
+(venv) C:\Users\HP\Desktop\bgt\2026\Apps\November\Datheon_Generative_AI_Internship\task_4_streamlit_chatbot>
