@@ -1,0 +1,720 @@
+
+/* ==========================================================
+   BGIE™ HIM KNOWLEDGE ASSISTANT
+   PREMIUM NAVY, EMERALD GREEN, WHITE & GOLD THEME
+   ========================================================== */
+
+
+/* ==========================================================
+   1. BRAND VARIABLES
+   ========================================================== */
+
+:root {
+    --bgie-primary: #101C32;
+    --bgie-secondary: #172943;
+    --bgie-tertiary: #203957;
+
+    --bgie-background: #0B1424;
+    --bgie-surface: #142238;
+    --bgie-surface-light: #1A2C45;
+
+    --bgie-card-green: #145C42;
+    --bgie-card-green-hover: #1A7051;
+    --bgie-card-border: #27795B;
+
+    --bgie-accent: #D4A62A;
+    --bgie-accent-light: #F0D98E;
+
+    --bgie-white: #FFFFFF;
+    --bgie-text: #F4F6FA;
+    --bgie-muted: #B3C0D0;
+
+    --bgie-border: #30445E;
+
+    --bgie-radius: 14px;
+    --bgie-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ==========================================================
+   2. GLOBAL APPLICATION
+   ========================================================== */
+
+html,
+body,
+[class*="css"] {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: var(--bgie-background) !important;
+    color: var(--bgie-text) !important;
+}
+
+[data-testid="stHeader"] {
+    background: var(--bgie-background) !important;
+}
+
+[data-testid="stMain"] {
+    background: var(--bgie-background) !important;
+}
+
+.block-container {
+    max-width: 1250px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Default application text */
+
+.stApp p,
+.stApp li {
+    color: var(--bgie-text);
+    line-height: 1.75;
+}
+
+/* Main headings */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp h6 {
+    color: var(--bgie-white) !important;
+    font-weight: 750;
+}
+
+/* Markdown text */
+
+[data-testid="stMarkdownContainer"] {
+    color: var(--bgie-text);
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: var(--bgie-text);
+}
+
+/* Strong text */
+
+.stApp strong,
+.stApp b {
+    color: var(--bgie-accent-light);
+}
+
+
+/* ==========================================================
+   3. HIDE DEFAULT STREAMLIT SIDEBAR
+   ========================================================== */
+
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"] {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   4. TOP NAVIGATION
+   ========================================================== */
+
+.bgie-navbar {
+    background: var(--bgie-primary) !important;
+    border: 1px solid var(--bgie-border);
+    border-bottom: 4px solid var(--bgie-accent);
+
+    padding: 18px 24px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+
+    box-shadow: var(--bgie-shadow);
+}
+
+.bgie-brand {
+    color: var(--bgie-white) !important;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.bgie-brand span {
+    color: var(--bgie-accent) !important;
+}
+
+.bgie-tagline {
+    color: var(--bgie-muted) !important;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* Horizontal navigation radio group */
+
+div[role="radiogroup"] {
+    background: var(--bgie-primary) !important;
+    border: 1px solid var(--bgie-border) !important;
+    border-radius: 12px;
+
+    padding: 10px 14px;
+    gap: 8px;
+}
+
+/* Navigation items */
+
+div[role="radiogroup"] label {
+    background: transparent !important;
+    color: var(--bgie-muted) !important;
+
+    border-radius: 8px;
+    padding: 8px 13px;
+
+    transition: all 0.2s ease;
+}
+
+div[role="radiogroup"] label p,
+div[role="radiogroup"] label span {
+    color: inherit !important;
+}
+
+/* Navigation hover */
+
+div[role="radiogroup"] label:hover {
+    background: var(--bgie-tertiary) !important;
+    color: var(--bgie-white) !important;
+}
+
+/* Active navigation */
+
+div[role="radiogroup"] label:has(input:checked) {
+    background: var(--bgie-accent) !important;
+    color: var(--bgie-primary) !important;
+    font-weight: 800;
+}
+
+div[role="radiogroup"] label:has(input:checked) p,
+div[role="radiogroup"] label:has(input:checked) span {
+    color: var(--bgie-primary) !important;
+}
+
+
+/* ==========================================================
+   5. PAGE HEADERS
+   ========================================================== */
+
+.page-eyebrow {
+    color: var(--bgie-accent) !important;
+
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    color: var(--bgie-muted) !important;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 850px;
+}
+
+/* Reusable header component */
+
+.page-header {
+    background: var(--bgie-primary);
+    border-left: 5px solid var(--bgie-accent);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+
+/* ==========================================================
+   6. CONTENT CARDS — EMERALD GREEN
+   ========================================================== */
+
+/*
+   Streamlit bordered containers.
+   These are used by the Home, About Me,
+   Knowledge Base and About Project pages.
+*/
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--bgie-card-green) !important;
+    background-color: var(--bgie-card-green) !important;
+
+    border: 1px solid var(--bgie-card-border) !important;
+    border-radius: var(--bgie-radius) !important;
+
+    box-shadow: var(--bgie-shadow) !important;
+
+    padding: 12px !important;
+}
+
+/* Card inner wrapper */
+
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Nested Streamlit vertical blocks */
+
+[data-testid="stVerticalBlockBorderWrapper"]
+[data-testid="stVerticalBlock"] {
+    background: transparent !important;
+}
+
+/* Card headings */
+
+[data-testid="stVerticalBlockBorderWrapper"] h1,
+[data-testid="stVerticalBlockBorderWrapper"] h2,
+[data-testid="stVerticalBlockBorderWrapper"] h3,
+[data-testid="stVerticalBlockBorderWrapper"] h4,
+[data-testid="stVerticalBlockBorderWrapper"] h5,
+[data-testid="stVerticalBlockBorderWrapper"] h6 {
+    color: var(--bgie-white) !important;
+}
+
+/* Card paragraphs */
+
+[data-testid="stVerticalBlockBorderWrapper"] p {
+    color: var(--bgie-white) !important;
+    line-height: 1.7;
+}
+
+/* Card lists */
+
+[data-testid="stVerticalBlockBorderWrapper"] li {
+    color: var(--bgie-white) !important;
+}
+
+/* Card emphasis */
+
+[data-testid="stVerticalBlockBorderWrapper"] strong,
+[data-testid="stVerticalBlockBorderWrapper"] b {
+    color: var(--bgie-accent-light) !important;
+}
+
+/* Card captions */
+
+[data-testid="stVerticalBlockBorderWrapper"]
+[data-testid="stCaptionContainer"],
+[data-testid="stVerticalBlockBorderWrapper"] .stCaption {
+    color: var(--bgie-white) !important;
+}
+
+/* Card links */
+
+[data-testid="stVerticalBlockBorderWrapper"] a {
+    color: var(--bgie-accent-light) !important;
+    text-decoration: underline;
+}
+
+/* Keep columns transparent */
+
+[data-testid="column"] {
+    background: transparent !important;
+}
+
+
+/* ==========================================================
+   7. HOME PAGE
+   ========================================================== */
+
+/* Home page introduction */
+
+.home-intro {
+    color: var(--bgie-text);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Workflow number */
+
+.workflow-number {
+    color: var(--bgie-accent) !important;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* Workflow title */
+
+.workflow-title {
+    color: var(--bgie-white) !important;
+    font-weight: 750;
+}
+
+/* Home page section headings */
+
+.stApp h2,
+.stApp h3 {
+    color: var(--bgie-white) !important;
+}
+
+
+/* ==========================================================
+   8. PROFILE SECTION
+   ========================================================== */
+
+.profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 260px;
+
+    background: var(--bgie-card-green);
+    border: 1px solid var(--bgie-card-border);
+
+    border-radius: var(--bgie-radius);
+    font-size: 5rem;
+}
+
+[data-testid="stImage"] img {
+    border-radius: var(--bgie-radius);
+    object-fit: cover;
+
+    border: 2px solid var(--bgie-accent);
+}
+
+/* Profile information */
+
+.profile-name {
+    color: var(--bgie-white);
+    font-weight: 800;
+}
+
+.profile-title {
+    color: var(--bgie-accent-light);
+    font-weight: 650;
+}
+
+
+/* ==========================================================
+   9. BUTTONS
+   ========================================================== */
+
+.stButton > button,
+.stLinkButton > a {
+    background: var(--bgie-accent) !important;
+    color: var(--bgie-primary) !important;
+
+    border: 1px solid var(--bgie-accent) !important;
+    border-radius: 9px;
+
+    font-weight: 750;
+    padding: 0.55rem 1.1rem;
+
+    transition: all 0.2s ease;
+}
+
+/* Button hover */
+
+.stButton > button:hover,
+.stLinkButton > a:hover {
+    background: var(--bgie-accent-light) !important;
+    color: var(--bgie-primary) !important;
+
+    border-color: var(--bgie-accent-light) !important;
+
+    transform: translateY(-2px);
+}
+
+/* Button focus */
+
+.stButton > button:focus,
+.stLinkButton > a:focus {
+    border-color: var(--bgie-accent-light) !important;
+    box-shadow: 0 0 0 2px rgba(212, 166, 42, 0.3) !important;
+}
+
+/* Disabled buttons */
+
+.stButton > button:disabled {
+    opacity: 0.5;
+}
+
+
+/* ==========================================================
+   10. FORM INPUTS
+   ========================================================== */
+
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stDateInput input {
+    background: var(--bgie-surface-light) !important;
+    color: var(--bgie-white) !important;
+
+    border: 1px solid var(--bgie-border) !important;
+    border-radius: 9px;
+}
+
+/* Input placeholders */
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: var(--bgie-muted) !important;
+}
+
+/* Input focus */
+
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stNumberInput input:focus {
+    border-color: var(--bgie-accent) !important;
+    box-shadow: 0 0 0 1px var(--bgie-accent) !important;
+}
+
+/* Select boxes */
+
+.stSelectbox div[data-baseweb="select"],
+.stMultiSelect div[data-baseweb="select"] {
+    background: var(--bgie-surface-light) !important;
+    color: var(--bgie-white) !important;
+}
+
+/* Dropdowns */
+
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background: var(--bgie-surface) !important;
+    color: var(--bgie-white) !important;
+}
+
+[data-baseweb="menu"] li:hover {
+    background: var(--bgie-tertiary) !important;
+}
+
+/* Form labels */
+
+.stTextInput label,
+.stTextArea label,
+.stSelectbox label,
+.stNumberInput label {
+    color: var(--bgie-text) !important;
+}
+
+
+/* ==========================================================
+   11. CHAT INTERFACE
+   ========================================================== */
+
+/* Chat messages */
+
+[data-testid="stChatMessage"] {
+    background: var(--bgie-surface) !important;
+
+    border: 1px solid var(--bgie-border);
+    border-radius: 12px;
+
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+/* Chat message content */
+
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li {
+    color: var(--bgie-white) !important;
+}
+
+/* Chat input container */
+
+[data-testid="stChatInput"] {
+    background: var(--bgie-surface) !important;
+
+    border: 1px solid var(--bgie-border) !important;
+    border-radius: 12px;
+}
+
+/* Chat input text */
+
+[data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    color: var(--bgie-white) !important;
+}
+
+/* Chat input placeholder */
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--bgie-muted) !important;
+}
+
+
+/* ==========================================================
+   12. METRIC CARDS
+   ========================================================== */
+
+[data-testid="stMetric"] {
+    background: var(--bgie-card-green) !important;
+
+    border: 1px solid var(--bgie-card-border) !important;
+    border-radius: 12px !important;
+
+    padding: 15px !important;
+}
+
+/* Metric labels */
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    color: var(--bgie-white) !important;
+}
+
+/* Metric values */
+
+[data-testid="stMetricValue"] {
+    color: var(--bgie-white) !important;
+}
+
+/* Metric delta */
+
+[data-testid="stMetricDelta"] {
+    color: var(--bgie-accent-light) !important;
+}
+
+
+/* ==========================================================
+   13. EXPANDERS
+   ========================================================== */
+
+[data-testid="stExpander"] {
+    background: var(--bgie-card-green) !important;
+
+    border: 1px solid var(--bgie-card-border) !important;
+    border-radius: 10px !important;
+}
+
+/* Expander header */
+
+[data-testid="stExpander"] summary {
+    color: var(--bgie-white) !important;
+}
+
+/* Expander content */
+
+[data-testid="stExpander"] p,
+[data-testid="stExpander"] li {
+    color: var(--bgie-white) !important;
+}
+
+
+/* ==========================================================
+   14. ALERTS AND STATUS MESSAGES
+   ========================================================== */
+
+[data-testid="stAlert"] {
+    background: var(--bgie-surface-light) !important;
+
+    border: 1px solid var(--bgie-border) !important;
+    border-radius: 10px;
+
+    color: var(--bgie-text) !important;
+}
+
+[data-testid="stAlert"] p {
+    color: var(--bgie-text) !important;
+}
+
+
+/* ==========================================================
+   15. DIVIDERS AND CAPTIONS
+   ========================================================== */
+
+hr {
+    border-color: var(--bgie-border) !important;
+}
+
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: var(--bgie-muted) !important;
+}
+
+
+/* ==========================================================
+   16. LINKS
+   ========================================================== */
+
+.stApp a {
+    color: var(--bgie-accent-light);
+}
+
+.stApp a:hover {
+    color: var(--bgie-accent);
+}
+
+
+/* ==========================================================
+   17. FOOTER
+   ========================================================== */
+
+.bgie-footer {
+    margin-top: 45px;
+    padding: 24px 15px;
+
+    background: var(--bgie-primary);
+    color: var(--bgie-white) !important;
+
+    border: 1px solid var(--bgie-border);
+    border-top: 4px solid var(--bgie-accent);
+
+    border-radius: 12px;
+    text-align: center;
+}
+
+.bgie-footer strong {
+    color: var(--bgie-accent) !important;
+}
+
+.bgie-footer p {
+    color: var(--bgie-muted) !important;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+
+/* ==========================================================
+   18. CODE BLOCKS
+   ========================================================== */
+
+.stCode,
+[data-testid="stCode"] {
+    background: var(--bgie-surface) !important;
+    border: 1px solid var(--bgie-border);
+    border-radius: 10px;
+}
+
+
+/* ==========================================================
+   19. RESPONSIVE DESIGN
+   ========================================================== */
+
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding: 1rem 1rem 2rem;
+    }
+
+    .bgie-brand {
+        font-size: 1.25rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .profile-placeholder {
+        min-height: 200px;
+    }
+
+    div[role="radiogroup"] {
+        flex-wrap: wrap;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        padding: 10px !important;
+    }
+}
