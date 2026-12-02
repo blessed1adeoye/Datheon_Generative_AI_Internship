@@ -62,7 +62,7 @@ PROFILE = {
 
     "professional_title": (
         "Health Information Management Professional "
-        "| Health Data Analyst | Data & AI Engineer"
+        "| Clinical Data Analyst | Data & AI Engineer"
     ),
 
     "short_bio": (
