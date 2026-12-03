@@ -1,92 +1,94 @@
 
-/* ==========================================================
+/* ============================================================
    BGIE™ HIM KNOWLEDGE ASSISTANT
-   PREMIUM NAVY, EMERALD GREEN, WHITE & GOLD THEME
-   ========================================================== */
+   MODERN MONOCHROME DESIGN SYSTEM
+   Black • White • Charcoal • Soft Grey
+   ============================================================ */
 
 
-/* ==========================================================
-   1. BRAND VARIABLES
-   ========================================================== */
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
 
 :root {
-    --bgie-primary: #101C32;
-    --bgie-secondary: #172943;
-    --bgie-tertiary: #203957;
-
-    --bgie-background: #0B1424;
-    --bgie-surface: #142238;
-    --bgie-surface-light: #1A2C45;
-
-    --bgie-card-green: #145C42;
-    --bgie-card-green-hover: #1A7051;
-    --bgie-card-border: #27795B;
-
-    --bgie-accent: #D4A62A;
-    --bgie-accent-light: #F0D98E;
+    --bgie-black: #090909;
+    --bgie-dark: #171717;
+    --bgie-charcoal: #333333;
 
     --bgie-white: #FFFFFF;
-    --bgie-text: #F4F6FA;
-    --bgie-muted: #B3C0D0;
+    --bgie-background: #FFFFFF;
+    --bgie-surface: #FFFFFF;
+    --bgie-surface-soft: #F7F7F7;
+    --bgie-surface-muted: #F0F0F0;
 
-    --bgie-border: #30445E;
+    --bgie-text: #202020;
+    --bgie-muted: #737373;
 
+    --bgie-border: #E5E5E5;
+    --bgie-border-dark: #333333;
+
+    --bgie-radius-sm: 8px;
     --bgie-radius: 14px;
-    --bgie-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --bgie-radius-lg: 20px;
+
+    --bgie-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.035);
+
+    --bgie-shadow-hover:
+        0 10px 28px rgba(0, 0, 0, 0.075);
+
+    --bgie-transition: all 0.2s ease;
 }
 
 
-/* ==========================================================
+/* ============================================================
    2. GLOBAL APPLICATION
-   ========================================================== */
+   ============================================================ */
+
+html {
+    color-scheme: light;
+}
 
 html,
 body,
+.stApp,
 [class*="css"] {
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
 }
 
 .stApp,
-[data-testid="stAppViewContainer"] {
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
     background: var(--bgie-background) !important;
     color: var(--bgie-text) !important;
 }
 
 [data-testid="stHeader"] {
-    background: var(--bgie-background) !important;
+    background: #FFFFFF !important;
 }
 
-[data-testid="stMain"] {
-    background: var(--bgie-background) !important;
+[data-testid="stToolbar"] {
+    background: transparent !important;
 }
 
 .block-container {
-    max-width: 1250px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    max-width: 1240px;
+    padding: 2rem 2rem 3rem;
 }
 
-/* Default application text */
+/* General text */
 
 .stApp p,
 .stApp li {
     color: var(--bgie-text);
     line-height: 1.75;
 }
-
-/* Main headings */
-
-.stApp h1,
-.stApp h2,
-.stApp h3,
-.stApp h4,
-.stApp h5,
-.stApp h6 {
-    color: var(--bgie-white) !important;
-    font-weight: 750;
-}
-
-/* Markdown text */
 
 [data-testid="stMarkdownContainer"] {
     color: var(--bgie-text);
@@ -97,17 +99,39 @@ body,
     color: var(--bgie-text);
 }
 
-/* Strong text */
+/* Headings */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp h6 {
+    color: var(--bgie-black) !important;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.stApp h1 {
+    letter-spacing: -0.045em;
+}
 
 .stApp strong,
 .stApp b {
-    color: var(--bgie-accent-light);
+    color: var(--bgie-black);
+}
+
+/* Selection */
+
+::selection {
+    background: #222222;
+    color: #FFFFFF;
 }
 
 
-/* ==========================================================
-   3. HIDE DEFAULT STREAMLIT SIDEBAR
-   ========================================================== */
+/* ============================================================
+   3. SIDEBAR
+   ============================================================ */
 
 [data-testid="stSidebar"],
 [data-testid="stSidebarCollapsedControl"] {
@@ -115,58 +139,71 @@ body,
 }
 
 
-/* ==========================================================
-   4. TOP NAVIGATION
-   ========================================================== */
+
+/* ============================================================
+   4. PREMIUM BGIE NAVIGATION
+   ============================================================ */
 
 .bgie-navbar {
-    background: var(--bgie-primary) !important;
-    border: 1px solid var(--bgie-border);
-    border-bottom: 4px solid var(--bgie-accent);
+    background: linear-gradient(
+        115deg,
+        #17152F 0%,
+        #342477 48%,
+        #5942B5 100%
+    ) !important;
 
-    padding: 18px 24px;
-    border-radius: 12px;
-    margin-bottom: 28px;
+    color: #FFFFFF !important;
+    border: 1px solid #4935A8;
+    border-radius: 18px;
 
-    box-shadow: var(--bgie-shadow);
+    padding: 22px 26px;
+    margin-bottom: 25px;
+
+    box-shadow: 0 8px 25px rgba(52, 36, 119, 0.16);
 }
 
 .bgie-brand {
-    color: var(--bgie-white) !important;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: 1px;
+    color: #FFFFFF !important;
+    font-size: 1.55rem;
+    font-weight: 850;
+    letter-spacing: -0.045em;
 }
 
 .bgie-brand span {
-    color: var(--bgie-accent) !important;
+    color: #FFFFFF !important;
 }
 
 .bgie-tagline {
-    color: var(--bgie-muted) !important;
+    color: #E1DBFF !important;
     font-size: 0.85rem;
-    margin-top: 4px;
+    margin-top: 5px;
 }
 
-/* Horizontal navigation radio group */
+/* Navigation container */
 
 div[role="radiogroup"] {
-    background: var(--bgie-primary) !important;
-    border: 1px solid var(--bgie-border) !important;
-    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
 
-    padding: 10px 14px;
-    gap: 8px;
+    background: #FFFFFF !important;
+
+    border: 1px solid #E8E5F1;
+    border-radius: 13px;
+
+    padding: 7px;
 }
 
-/* Navigation items */
+/* Navigation options */
 
 div[role="radiogroup"] label {
     background: transparent !important;
-    color: var(--bgie-muted) !important;
+    color: #555555 !important;
 
-    border-radius: 8px;
-    padding: 8px 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    padding: 10px 16px;
 
     transition: all 0.2s ease;
 }
@@ -174,37 +211,80 @@ div[role="radiogroup"] label {
 div[role="radiogroup"] label p,
 div[role="radiogroup"] label span {
     color: inherit !important;
+    font-weight: 650;
 }
 
-/* Navigation hover */
+/* Hover */
 
 div[role="radiogroup"] label:hover {
-    background: var(--bgie-tertiary) !important;
-    color: var(--bgie-white) !important;
+    background: #F1EDFF !important;
+    color: #4935A8 !important;
 }
 
-/* Active navigation */
+/* Selected navigation */
 
 div[role="radiogroup"] label:has(input:checked) {
-    background: var(--bgie-accent) !important;
-    color: var(--bgie-primary) !important;
-    font-weight: 800;
+    background: linear-gradient(
+        110deg,
+        #342477,
+        #5942B5
+    ) !important;
+
+    color: #FFFFFF !important;
+    border-color: #4935A8 !important;
+
+    box-shadow: 0 3px 10px rgba(73, 53, 168, 0.18);
 }
 
 div[role="radiogroup"] label:has(input:checked) p,
 div[role="radiogroup"] label:has(input:checked) span {
-    color: var(--bgie-primary) !important;
+    color: #FFFFFF !important;
 }
 
+/* Hide radio indicators */
 
-/* ==========================================================
+div[role="radiogroup"] label > div:first-child {
+    display: none !important;
+}
+
+/* Mobile navigation */
+
+@media screen and (max-width: 768px) {
+    .bgie-navbar {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .bgie-brand {
+        font-size: 1.3rem;
+    }
+
+    div[role="radiogroup"] label {
+        padding: 8px 10px;
+    }
+}
+
+/* ============================================================
    5. PAGE HEADERS
-   ========================================================== */
+   ============================================================ */
+
+.page-header {
+    background: #FFFFFF !important;
+
+    border: none;
+    border-bottom: 1px solid var(--bgie-border);
+    border-radius: 0;
+
+    padding: 12px 0 24px;
+    margin-bottom: 28px;
+
+    box-shadow: none;
+}
 
 .page-eyebrow {
-    color: var(--bgie-accent) !important;
+    color: #737373 !important;
 
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -213,60 +293,54 @@ div[role="radiogroup"] label:has(input:checked) span {
 }
 
 .page-subtitle {
-    color: var(--bgie-muted) !important;
-    font-size: 1.05rem;
-    line-height: 1.7;
+    color: #707070 !important;
+
+    font-size: 1.03rem;
+    line-height: 1.8;
+
     max-width: 850px;
 }
 
-/* Reusable header component */
+/* Hero introduction */
 
-.page-header {
-    background: var(--bgie-primary);
-    border-left: 5px solid var(--bgie-accent);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 24px;
+.home-intro {
+    color: #555555 !important;
+    font-size: 1.05rem;
+    line-height: 1.85;
 }
 
 
-/* ==========================================================
-   6. CONTENT CARDS — EMERALD GREEN
-   ========================================================== */
-
-/*
-   Streamlit bordered containers.
-   These are used by the Home, About Me,
-   Knowledge Base and About Project pages.
-*/
+/* ============================================================
+   6. CONTENT CARDS
+   ============================================================ */
 
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: var(--bgie-card-green) !important;
-    background-color: var(--bgie-card-green) !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
 
-    border: 1px solid var(--bgie-card-border) !important;
+    border: 1px solid var(--bgie-border) !important;
     border-radius: var(--bgie-radius) !important;
+
+    padding: 16px !important;
 
     box-shadow: var(--bgie-shadow) !important;
 
-    padding: 12px !important;
+    transition: var(--bgie-transition);
 }
 
-/* Card inner wrapper */
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: #CFCFCF !important;
+    box-shadow: var(--bgie-shadow-hover) !important;
+}
 
 [data-testid="stVerticalBlockBorderWrapper"] > div {
     background: transparent !important;
-    background-color: transparent !important;
 }
-
-/* Nested Streamlit vertical blocks */
 
 [data-testid="stVerticalBlockBorderWrapper"]
 [data-testid="stVerticalBlock"] {
     background: transparent !important;
 }
-
-/* Card headings */
 
 [data-testid="stVerticalBlockBorderWrapper"] h1,
 [data-testid="stVerticalBlockBorderWrapper"] h2,
@@ -274,89 +348,59 @@ div[role="radiogroup"] label:has(input:checked) span {
 [data-testid="stVerticalBlockBorderWrapper"] h4,
 [data-testid="stVerticalBlockBorderWrapper"] h5,
 [data-testid="stVerticalBlockBorderWrapper"] h6 {
-    color: var(--bgie-white) !important;
+    color: #111111 !important;
 }
 
-/* Card paragraphs */
-
-[data-testid="stVerticalBlockBorderWrapper"] p {
-    color: var(--bgie-white) !important;
-    line-height: 1.7;
-}
-
-/* Card lists */
-
+[data-testid="stVerticalBlockBorderWrapper"] p,
 [data-testid="stVerticalBlockBorderWrapper"] li {
-    color: var(--bgie-white) !important;
+    color: #454545 !important;
 }
-
-/* Card emphasis */
 
 [data-testid="stVerticalBlockBorderWrapper"] strong,
 [data-testid="stVerticalBlockBorderWrapper"] b {
-    color: var(--bgie-accent-light) !important;
+    color: #111111 !important;
 }
-
-/* Card captions */
-
-[data-testid="stVerticalBlockBorderWrapper"]
-[data-testid="stCaptionContainer"],
-[data-testid="stVerticalBlockBorderWrapper"] .stCaption {
-    color: var(--bgie-white) !important;
-}
-
-/* Card links */
 
 [data-testid="stVerticalBlockBorderWrapper"] a {
-    color: var(--bgie-accent-light) !important;
+    color: #111111 !important;
     text-decoration: underline;
 }
-
-/* Keep columns transparent */
 
 [data-testid="column"] {
     background: transparent !important;
 }
 
 
-/* ==========================================================
+/* ============================================================
    7. HOME PAGE
-   ========================================================== */
-
-/* Home page introduction */
-
-.home-intro {
-    color: var(--bgie-text);
-    font-size: 1rem;
-    line-height: 1.8;
-}
-
-/* Workflow number */
+   ============================================================ */
 
 .workflow-number {
-    color: var(--bgie-accent) !important;
+    color: #111111 !important;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 850;
 }
 
-/* Workflow title */
-
 .workflow-title {
-    color: var(--bgie-white) !important;
+    color: #111111 !important;
     font-weight: 750;
 }
 
-/* Home page section headings */
+/* Section spacing */
 
-.stApp h2,
+.stApp h2 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
 .stApp h3 {
-    color: var(--bgie-white) !important;
+    margin-bottom: 0.6rem;
 }
 
 
-/* ==========================================================
-   8. PROFILE SECTION
-   ========================================================== */
+/* ============================================================
+   8. PROFILE
+   ============================================================ */
 
 .profile-placeholder {
     display: flex;
@@ -365,10 +409,12 @@ div[role="radiogroup"] label:has(input:checked) span {
 
     min-height: 260px;
 
-    background: var(--bgie-card-green);
-    border: 1px solid var(--bgie-card-border);
+    background: #F5F5F5;
+    border: 1px solid var(--bgie-border);
 
     border-radius: var(--bgie-radius);
+
+    color: #111111;
     font-size: 5rem;
 }
 
@@ -376,116 +422,95 @@ div[role="radiogroup"] label:has(input:checked) span {
     border-radius: var(--bgie-radius);
     object-fit: cover;
 
-    border: 2px solid var(--bgie-accent);
+    border: 1px solid var(--bgie-border);
 }
 
-/* Profile information */
-
 .profile-name {
-    color: var(--bgie-white);
-    font-weight: 800;
+    color: #111111 !important;
+    font-weight: 850;
 }
 
 .profile-title {
-    color: var(--bgie-accent-light);
+    color: #555555 !important;
     font-weight: 650;
 }
 
 
-/* ==========================================================
+/* ============================================================
    9. BUTTONS
-   ========================================================== */
+   ============================================================ */
 
 .stButton > button,
 .stLinkButton > a {
-    background: var(--bgie-accent) !important;
-    color: var(--bgie-primary) !important;
+    background: #111111 !important;
+    color: #FFFFFF !important;
 
-    border: 1px solid var(--bgie-accent) !important;
-    border-radius: 9px;
+    border: 1px solid #111111 !important;
+    border-radius: 9px !important;
 
-    font-weight: 750;
-    padding: 0.55rem 1.1rem;
+    font-weight: 700;
 
-    transition: all 0.2s ease;
+    padding: 0.6rem 1.2rem;
+
+    transition: var(--bgie-transition);
 }
 
-/* Button hover */
+.stButton > button p,
+.stLinkButton > a p {
+    color: #FFFFFF !important;
+}
 
 .stButton > button:hover,
 .stLinkButton > a:hover {
-    background: var(--bgie-accent-light) !important;
-    color: var(--bgie-primary) !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
 
-    border-color: var(--bgie-accent-light) !important;
+    border-color: #111111 !important;
 
     transform: translateY(-2px);
 }
 
-/* Button focus */
+.stButton > button:hover p,
+.stLinkButton > a:hover p {
+    color: #111111 !important;
+}
 
 .stButton > button:focus,
 .stLinkButton > a:focus {
-    border-color: var(--bgie-accent-light) !important;
-    box-shadow: 0 0 0 2px rgba(212, 166, 42, 0.3) !important;
+    border-color: #111111 !important;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15) !important;
 }
-
-/* Disabled buttons */
 
 .stButton > button:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
 }
 
 
-/* ==========================================================
-   10. FORM INPUTS
-   ========================================================== */
+/* ============================================================
+   10. INPUTS AND FORMS
+   ============================================================ */
 
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
 .stDateInput input {
-    background: var(--bgie-surface-light) !important;
-    color: var(--bgie-white) !important;
+    background: #FFFFFF !important;
+    color: #171717 !important;
 
-    border: 1px solid var(--bgie-border) !important;
-    border-radius: 9px;
+    border: 1px solid #D8D8D8 !important;
+    border-radius: 9px !important;
 }
-
-/* Input placeholders */
 
 .stTextInput input::placeholder,
 .stTextArea textarea::placeholder {
-    color: var(--bgie-muted) !important;
+    color: #999999 !important;
 }
-
-/* Input focus */
 
 .stTextInput input:focus,
 .stTextArea textarea:focus,
 .stNumberInput input:focus {
-    border-color: var(--bgie-accent) !important;
-    box-shadow: 0 0 0 1px var(--bgie-accent) !important;
-}
-
-/* Select boxes */
-
-.stSelectbox div[data-baseweb="select"],
-.stMultiSelect div[data-baseweb="select"] {
-    background: var(--bgie-surface-light) !important;
-    color: var(--bgie-white) !important;
-}
-
-/* Dropdowns */
-
-[data-baseweb="popover"],
-[data-baseweb="menu"] {
-    background: var(--bgie-surface) !important;
-    color: var(--bgie-white) !important;
-}
-
-[data-baseweb="menu"] li:hover {
-    background: var(--bgie-tertiary) !important;
+    border-color: #111111 !important;
+    box-shadow: 0 0 0 1px #111111 !important;
 }
 
 /* Form labels */
@@ -493,136 +518,171 @@ div[role="radiogroup"] label:has(input:checked) span {
 .stTextInput label,
 .stTextArea label,
 .stSelectbox label,
-.stNumberInput label {
-    color: var(--bgie-text) !important;
+.stNumberInput label,
+.stDateInput label,
+.stMultiSelect label {
+    color: #333333 !important;
+    font-weight: 650;
+}
+
+/* Select boxes */
+
+.stSelectbox div[data-baseweb="select"],
+.stMultiSelect div[data-baseweb="select"] {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+}
+
+/* Dropdown surfaces */
+
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+
+    border: 1px solid var(--bgie-border) !important;
+    box-shadow: var(--bgie-shadow-hover) !important;
+}
+
+[data-baseweb="menu"] li:hover {
+    background: #F1F1F1 !important;
 }
 
 
-/* ==========================================================
+/* ============================================================
    11. CHAT INTERFACE
-   ========================================================== */
-
-/* Chat messages */
+   ============================================================ */
 
 [data-testid="stChatMessage"] {
-    background: var(--bgie-surface) !important;
+    background: #FFFFFF !important;
 
-    border: 1px solid var(--bgie-border);
-    border-radius: 12px;
+    border: 1px solid var(--bgie-border) !important;
+    border-radius: 14px !important;
 
-    padding: 14px;
+    padding: 16px;
     margin-bottom: 12px;
 }
 
-/* Chat message content */
-
 [data-testid="stChatMessage"] p,
 [data-testid="stChatMessage"] li {
-    color: var(--bgie-white) !important;
+    color: #222222 !important;
 }
 
-/* Chat input container */
+/* Chat input */
 
 [data-testid="stChatInput"] {
-    background: var(--bgie-surface) !important;
+    background: #FFFFFF !important;
 
-    border: 1px solid var(--bgie-border) !important;
-    border-radius: 12px;
+    border: 1px solid #D5D5D5 !important;
+    border-radius: 14px !important;
+
+    box-shadow: var(--bgie-shadow);
 }
 
-/* Chat input text */
+[data-testid="stChatInput"]:focus-within {
+    border-color: #111111 !important;
+    box-shadow: 0 0 0 1px #111111 !important;
+}
 
 [data-testid="stChatInput"] textarea {
     background: transparent !important;
-    color: var(--bgie-white) !important;
+    color: #111111 !important;
 }
-
-/* Chat input placeholder */
 
 [data-testid="stChatInput"] textarea::placeholder {
-    color: var(--bgie-muted) !important;
+    color: #999999 !important;
 }
 
 
-/* ==========================================================
-   12. METRIC CARDS
-   ========================================================== */
+/* ============================================================
+   12. METRICS
+   ============================================================ */
 
 [data-testid="stMetric"] {
-    background: var(--bgie-card-green) !important;
+    background: #FFFFFF !important;
 
-    border: 1px solid var(--bgie-card-border) !important;
+    border: 1px solid var(--bgie-border) !important;
     border-radius: 12px !important;
 
-    padding: 15px !important;
-}
+    padding: 17px !important;
 
-/* Metric labels */
+    box-shadow: var(--bgie-shadow);
+}
 
 [data-testid="stMetricLabel"],
 [data-testid="stMetricLabel"] p {
-    color: var(--bgie-white) !important;
+    color: #737373 !important;
 }
-
-/* Metric values */
 
 [data-testid="stMetricValue"] {
-    color: var(--bgie-white) !important;
+    color: #111111 !important;
+    font-weight: 800;
 }
-
-/* Metric delta */
 
 [data-testid="stMetricDelta"] {
-    color: var(--bgie-accent-light) !important;
+    color: #444444 !important;
 }
 
 
-/* ==========================================================
+/* ============================================================
    13. EXPANDERS
-   ========================================================== */
+   ============================================================ */
 
 [data-testid="stExpander"] {
-    background: var(--bgie-card-green) !important;
+    background: #FFFFFF !important;
 
-    border: 1px solid var(--bgie-card-border) !important;
-    border-radius: 10px !important;
+    border: 1px solid var(--bgie-border) !important;
+    border-radius: 12px !important;
+
+    overflow: hidden;
 }
-
-/* Expander header */
 
 [data-testid="stExpander"] summary {
-    color: var(--bgie-white) !important;
+    color: #111111 !important;
+    font-weight: 650;
 }
-
-/* Expander content */
 
 [data-testid="stExpander"] p,
 [data-testid="stExpander"] li {
-    color: var(--bgie-white) !important;
+    color: #333333 !important;
 }
 
 
-/* ==========================================================
+/* ============================================================
    14. ALERTS AND STATUS MESSAGES
-   ========================================================== */
+   ============================================================ */
 
 [data-testid="stAlert"] {
-    background: var(--bgie-surface-light) !important;
+    background: #F7F7F7 !important;
 
-    border: 1px solid var(--bgie-border) !important;
-    border-radius: 10px;
+    border: 1px solid #E3E3E3 !important;
+    border-radius: 10px !important;
 
-    color: var(--bgie-text) !important;
+    color: #333333 !important;
 }
 
 [data-testid="stAlert"] p {
-    color: var(--bgie-text) !important;
+    color: #333333 !important;
 }
 
 
-/* ==========================================================
-   15. DIVIDERS AND CAPTIONS
-   ========================================================== */
+/* ============================================================
+   15. PROGRESS AND STATUS
+   ============================================================ */
+
+.stProgress > div > div > div {
+    background: #111111 !important;
+}
+
+[data-testid="stStatusWidget"] {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+}
+
+
+/* ============================================================
+   16. DIVIDERS AND CAPTIONS
+   ============================================================ */
 
 hr {
     border-color: var(--bgie-border) !important;
@@ -630,67 +690,80 @@ hr {
 
 .stCaption,
 [data-testid="stCaptionContainer"] {
-    color: var(--bgie-muted) !important;
+    color: #777777 !important;
 }
 
 
-/* ==========================================================
-   16. LINKS
-   ========================================================== */
+/* ============================================================
+   17. LINKS
+   ============================================================ */
 
 .stApp a {
-    color: var(--bgie-accent-light);
+    color: #111111;
+    font-weight: 550;
 }
 
 .stApp a:hover {
-    color: var(--bgie-accent);
+    color: #555555;
 }
 
 
-/* ==========================================================
-   17. FOOTER
-   ========================================================== */
+/* ============================================================
+   18. FOOTER
+   ============================================================ */
 
 .bgie-footer {
-    margin-top: 45px;
-    padding: 24px 15px;
+    margin-top: 48px;
+    padding: 28px 18px;
 
-    background: var(--bgie-primary);
-    color: var(--bgie-white) !important;
+    background: #111111 !important;
+    color: #FFFFFF !important;
 
-    border: 1px solid var(--bgie-border);
-    border-top: 4px solid var(--bgie-accent);
+    border: 1px solid #111111;
+    border-radius: 14px;
 
-    border-radius: 12px;
     text-align: center;
 }
 
 .bgie-footer strong {
-    color: var(--bgie-accent) !important;
+    color: #FFFFFF !important;
 }
 
 .bgie-footer p {
-    color: var(--bgie-muted) !important;
+    color: #CCCCCC !important;
     font-size: 0.85rem;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 
-/* ==========================================================
-   18. CODE BLOCKS
-   ========================================================== */
+/* ============================================================
+   19. CODE BLOCKS
+   ============================================================ */
 
 .stCode,
 [data-testid="stCode"] {
-    background: var(--bgie-surface) !important;
-    border: 1px solid var(--bgie-border);
-    border-radius: 10px;
+    background: #F7F7F7 !important;
+
+    border: 1px solid var(--bgie-border) !important;
+    border-radius: 10px !important;
 }
 
 
-/* ==========================================================
-   19. RESPONSIVE DESIGN
-   ========================================================== */
+/* ============================================================
+   20. TABLES
+   ============================================================ */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid var(--bgie-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   21. RESPONSIVE DESIGN
+   ============================================================ */
 
 @media screen and (max-width: 768px) {
 
@@ -706,15 +779,55 @@ hr {
         font-size: 0.95rem;
     }
 
+    .page-header {
+        padding-bottom: 18px;
+    }
+
     .profile-placeholder {
         min-height: 200px;
     }
 
     div[role="radiogroup"] {
-        flex-wrap: wrap;
+        gap: 5px;
+        padding: 6px;
+    }
+
+    div[role="radiogroup"] label {
+        padding: 8px 10px;
     }
 
     [data-testid="stVerticalBlockBorderWrapper"] {
-        padding: 10px !important;
+        padding: 12px !important;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 12px;
+    }
+}
+
+
+/* ============================================================
+   22. ACCESSIBILITY AND MOTION
+   ============================================================ */
+
+button,
+a,
+input,
+textarea {
+    transition: var(--bgie-transition);
+}
+
+:focus-visible {
+    outline: 2px solid #111111 !important;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

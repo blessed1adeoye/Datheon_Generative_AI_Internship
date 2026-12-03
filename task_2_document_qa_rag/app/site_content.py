@@ -4,8 +4,9 @@ BGIE™ HIM Knowledge Assistant
 Central Application Content Configuration
 
 Website copy, navigation, developer profile, professional
-experience, specialisations, project information, technology
-stack and footer content are managed centrally in this file.
+experience, organisational affiliations, specialisations,
+project information, technology stack and footer content
+are managed centrally in this file.
 """
 
 # ============================================================
@@ -33,6 +34,42 @@ SITE_CONFIG = {
 
 
 # ============================================================
+# ORGANISATIONAL AFFILIATIONS
+# ============================================================
+
+ORGANISATIONS = [
+    {
+        "name": "Blessedera GlowTechies Innovative Enterprises™",
+        "short_name": "BGIE™",
+        "category": "Technology and Innovation",
+        "role": "Developer and Technology Innovator",
+        "description": (
+            "A technology initiative through which I explore "
+            "and develop software applications, data-driven "
+            "solutions, healthcare technology and artificial "
+            "intelligence-powered systems."
+        ),
+    },
+    {
+        "name": "University College Hospital (UCH)",
+        "short_name": "UCH",
+        "category": "Healthcare",
+        "location": "Ibadan, Oyo State, Nigeria",
+        "role": "Senior Health Information Management Officer",
+        "start_date": "October 2, 2013",
+        "description": (
+            "My healthcare professional workplace, where my "
+            "career in Health Information Management began on "
+            "October 2, 2013. My professional responsibilities "
+            "span healthcare information management, clinical "
+            "documentation, clinical data management, information "
+            "quality and Health Informatics."
+        ),
+    },
+]
+
+
+# ============================================================
 # NAVIGATION
 # ============================================================
 
@@ -53,14 +90,14 @@ PROFILE = {
     "name": "Omobuwa Blessed Adeoye",
 
     "professional_title": (
-        "Health Information Management Professional "
+        "Senior Health Information Management Officer "
         "| Clinical Data Analyst "
         "| Data Engineer "
         "| AI/LLM Engineer"
     ),
 
     "short_bio": (
-        "A Health Information Management professional and "
+        "A Senior Health Information Management Officer and "
         "Clinical Data Analyst combining healthcare knowledge, "
         "Health Informatics, clinical data management, "
         "clinical data quality, Data Engineering, Python "
@@ -72,9 +109,16 @@ PROFILE = {
 
     "location": "Ibadan, Oyo State, Nigeria",
 
+    # Primary technology organisation
     "organisation": (
         "Blessedera GlowTechies Innovative Enterprises™"
     ),
+
+    # Additional organisational affiliations
+    "organisations": ORGANISATIONS,
+
+    # Healthcare employer
+    "employer": "University College Hospital (UCH), Ibadan",
 
     "role": "Developer and Technology Innovator",
 
@@ -83,22 +127,23 @@ PROFILE = {
     "github": "https://github.com/blessed1adeoye",
 
     "professional_summary": (
-        "I am a Health Information Management professional "
+        "I am a Senior Health Information Management Officer "
         "and Clinical Data Analyst with professional experience "
         "dating back to October 2, 2013, at the University "
-        "College Hospital (UCH), Ibadan, Nigeria. My professional "
-        "foundation is in Health Information Management, "
-        "encompassing the management, organisation, coding "
-        "and maintenance of healthcare information for effective "
-        "healthcare delivery.\n\n"
+        "College Hospital (UCH), Ibadan, Nigeria. I currently "
+        "serve in this capacity as a Senior Health Information "
+        "Management Officer, effective January 1, 2025.\n\n"
 
-        "My professional practice also incorporates Health "
-        "Informatics through the application of information "
-        "technology, healthcare information systems, clinical "
-        "documentation, clinical data management, information "
-        "quality assurance and effective health information "
-        "flow to support healthcare services and informed "
-        "decision-making.\n\n"
+        "My professional foundation is in Health Information "
+        "Management, encompassing the management, organisation, "
+        "coding and maintenance of healthcare information for "
+        "effective healthcare delivery. My practice also "
+        "incorporates Health Informatics through the application "
+        "of information technology, healthcare information "
+        "systems, clinical documentation, clinical data "
+        "management, information quality assurance and effective "
+        "health information flow to support healthcare services "
+        "and informed decision-making.\n\n"
 
         "As a Clinical Data Analyst, my interests and technical "
         "focus include clinical data extraction, cleaning, "
@@ -117,6 +162,12 @@ PROFILE = {
         "and exploring Large Language Models, Retrieval-Augmented "
         "Generation (RAG), structured information extraction "
         "and AI agents.\n\n"
+
+        "Through Blessedera GlowTechies Innovative Enterprises™ "
+        "(BGIE™), my technology initiative, I explore and "
+        "develop practical software applications, healthcare "
+        "technology solutions, data-driven platforms and "
+        "AI-powered systems.\n\n"
 
         "My broader professional goal is to bring healthcare "
         "knowledge, clinical data analytics, data technologies "
@@ -312,6 +363,7 @@ ABOUT_PAGE = {
         "experience": "Professional Experience",
         "specialisations": "Professional Specialisations",
         "interests": "Professional Interests",
+        "organisations": "Organisations and Affiliations",
     },
 
     "section_eyebrows": {
@@ -320,7 +372,7 @@ ABOUT_PAGE = {
         "specialisations": "AREAS OF EXPERTISE",
         "interests": "CONTINUOUS LEARNING",
         "vision": "LOOKING AHEAD",
-        "organisation": "MY TECHNOLOGY INITIATIVE",
+        "organisation": "MY ORGANISATIONS",
     },
 
     "section_descriptions": {
@@ -329,6 +381,10 @@ ABOUT_PAGE = {
             "my work across healthcare information, clinical "
             "data, data technologies and artificial intelligence."
         ),
+        "organisations": (
+            "My professional healthcare workplace and "
+            "technology initiative."
+        ),
     },
 
     "experience": EXPERIENCE,
@@ -336,6 +392,8 @@ ABOUT_PAGE = {
     "specialisations": SPECIALISATIONS,
 
     "interests": INTERESTS,
+
+    "organisations": ORGANISATIONS,
 
     "vision_heading": "My Vision",
 
@@ -353,18 +411,30 @@ ABOUT_PAGE = {
         "into meaningful insights and practical solutions."
     ),
 
-    "organisation_heading": "Building with BGIE™",
+    "organisation_heading": "My Organisations and Affiliations",
 
     "organisation_description": (
-        "Through Blessedera GlowTechies Innovative Enterprises™ "
-        "(BGIE™), I explore and develop technology solutions "
-        "that combine software development, clinical data "
-        "analytics, data engineering and artificial intelligence.\n\n"
+        "My professional journey and technology interests "
+        "are represented through two distinct organisations.\n\n"
 
-        "My development interests include healthcare technology, "
-        "data-driven applications, intelligent automation, "
-        "generative AI systems and practical software solutions "
-        "designed to address real-world information challenges."
+        "University College Hospital (UCH), Ibadan, is my "
+        "healthcare workplace, where I began my professional "
+        "career in Health Information Management on October "
+        "2, 2013. My current designation is Senior Health "
+        "Information Management Officer, effective January "
+        "1, 2025.\n\n"
+
+        "Blessedera GlowTechies Innovative Enterprises™ "
+        "(BGIE™) is my technology initiative through which "
+        "I explore and develop software applications, "
+        "healthcare technology, data-driven solutions, "
+        "Data Engineering applications and artificial "
+        "intelligence-powered systems.\n\n"
+
+        "Together, these professional and technology "
+        "experiences reflect my interest in connecting "
+        "healthcare knowledge, data technologies and "
+        "intelligent software development."
     ),
 }
 
@@ -631,6 +701,8 @@ FOOTER = {
     "organisation": (
         "Blessedera GlowTechies Innovative Enterprises™"
     ),
+
+    "organisations": ORGANISATIONS,
 
     "copyright": "All rights reserved.",
 

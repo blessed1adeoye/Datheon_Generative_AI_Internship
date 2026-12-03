@@ -3,15 +3,18 @@
 BGIE™ HIM Knowledge Assistant
 About Me Page
 
-All profile information is retrieved from app/site_content.py.
+All profile information, professional experience,
+organisational affiliations, specialisations and
+website copy are retrieved from app/site_content.py.
 """
 
 import streamlit as st
 
-from app.site_content import ABOUT_PAGE, SITE_CONFIG
+from app.site_content import ABOUT_PAGE
 
 
 def render_about_me():
+    """Render the developer's professional About Me page."""
 
     # ========================================================
     # PAGE HEADER
@@ -22,7 +25,9 @@ def render_about_me():
         <div class="page-eyebrow">
             {ABOUT_PAGE["eyebrow"]}
         </div>
+
         <h1>{ABOUT_PAGE["heading"]}</h1>
+
         <p class="page-subtitle">
             {ABOUT_PAGE["subheading"]}
         </p>
@@ -45,6 +50,7 @@ def render_about_me():
     profile_col, details_col = st.columns([1, 2])
 
     with profile_col:
+
         image_path = profile["profile_image"]
 
         try:
@@ -52,7 +58,9 @@ def render_about_me():
                 f"static/{image_path}",
                 use_container_width=True,
             )
+
         except Exception:
+
             st.markdown(
                 """
                 <div class="profile-placeholder">
@@ -63,25 +71,37 @@ def render_about_me():
             )
 
     with details_col:
-        st.markdown(f"## {profile['name']}")
+
+        st.markdown(
+            f"## {profile['name']}"
+        )
 
         st.markdown(
             f"**{profile['professional_title']}**"
         )
 
-        st.write(profile["short_bio"])
+        st.write(
+            profile["short_bio"]
+        )
 
         st.markdown(
             f"📍 {profile['location']}"
         )
 
         st.markdown(
-            f"**Organisation:** {profile['organisation']}"
+            f"**Technology Organisation:** "
+            f"{profile['organisation']}"
+        )
+
+        st.markdown(
+            f"**Healthcare Employer:** "
+            f"{profile['employer']}"
         )
 
         link_col1, link_col2 = st.columns(2)
 
         with link_col1:
+
             st.link_button(
                 "LinkedIn",
                 profile["linkedin"],
@@ -89,6 +109,7 @@ def render_about_me():
             )
 
         with link_col2:
+
             st.link_button(
                 "GitHub",
                 profile["github"],
@@ -101,9 +122,13 @@ def render_about_me():
     # PROFESSIONAL SUMMARY
     # ========================================================
 
-    st.markdown("### Professional Summary")
+    st.markdown(
+        "### Professional Summary"
+    )
 
-    st.write(profile["professional_summary"])
+    st.write(
+        profile["professional_summary"]
+    )
 
     st.divider()
 
@@ -113,6 +138,10 @@ def render_about_me():
 
     st.markdown(
         f"### {ABOUT_PAGE['section_headings']['experience']}"
+    )
+
+    st.caption(
+        ABOUT_PAGE["section_eyebrows"]["experience"]
     )
 
     for experience in ABOUT_PAGE["experience"]:
@@ -134,13 +163,22 @@ def render_about_me():
             date_text = experience["start_date"]
 
             if experience.get("end_date"):
-                date_text += f" — {experience['end_date']}"
+
+                date_text += (
+                    f" — {experience['end_date']}"
+                )
+
             else:
+
                 date_text += " — Present"
 
-            st.caption(f"📅 {date_text}")
+            st.caption(
+                f"📅 {date_text}"
+            )
 
-            st.write(experience["description"])
+            st.write(
+                experience["description"]
+            )
 
     st.divider()
 
@@ -170,7 +208,9 @@ def render_about_me():
                     f"#### {specialisation['title']}"
                 )
 
-                st.write(specialisation["description"])
+                st.write(
+                    specialisation["description"]
+                )
 
     st.divider()
 
@@ -182,12 +222,19 @@ def render_about_me():
         f"### {ABOUT_PAGE['section_headings']['interests']}"
     )
 
+    st.caption(
+        ABOUT_PAGE["section_eyebrows"]["interests"]
+    )
+
     interest_columns = st.columns(3)
 
     for index, interest in enumerate(ABOUT_PAGE["interests"]):
 
         with interest_columns[index % 3]:
-            st.markdown(f"• {interest}")
+
+            st.markdown(
+                f"• {interest}"
+            )
 
     st.divider()
 
@@ -199,22 +246,88 @@ def render_about_me():
         f"### {ABOUT_PAGE['vision_heading']}"
     )
 
-    st.write(ABOUT_PAGE["vision"])
+    st.caption(
+        ABOUT_PAGE["section_eyebrows"]["vision"]
+    )
+
+    st.write(
+        ABOUT_PAGE["vision"]
+    )
 
     st.divider()
 
     # ========================================================
-    # ORGANISATION
+    # ORGANISATIONS AND PROFESSIONAL AFFILIATIONS
     # ========================================================
 
     st.markdown(
-        f"### {ABOUT_PAGE['organisation_heading']}"
+        f"### {ABOUT_PAGE['section_headings']['organisations']}"
     )
 
-    st.markdown(
-        f"**{SITE_CONFIG['organisation']}**"
+    st.caption(
+        ABOUT_PAGE["section_eyebrows"]["organisation"]
     )
 
     st.write(
         ABOUT_PAGE["organisation_description"]
+    )
+
+    organisations = ABOUT_PAGE["organisations"]
+
+    organisation_columns = st.columns(2)
+
+    for index, organisation in enumerate(organisations):
+
+        with organisation_columns[index % 2]:
+
+            with st.container(border=True):
+
+                st.markdown(
+                    f"#### {organisation['name']}"
+                )
+
+                st.caption(
+                    organisation["category"]
+                )
+
+                st.markdown(
+                    f"**Role:** {organisation['role']}"
+                )
+
+                if organisation.get("location"):
+
+                    st.markdown(
+                        f"📍 {organisation['location']}"
+                    )
+
+                if organisation.get("start_date"):
+
+                    st.markdown(
+                        f"📅 Since {organisation['start_date']}"
+                    )
+
+                st.write(
+                    organisation["description"]
+                )
+
+    st.divider()
+
+    # ========================================================
+    # PAGE CLOSING
+    # ========================================================
+
+    st.markdown(
+        """
+        <div class="about-closing">
+            <p>
+                Healthcare Knowledge.
+                Data Intelligence.
+                Innovative Technology.
+            </p>
+            <span>
+                BGIE™ HIM Knowledge Assistant
+            </span>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
