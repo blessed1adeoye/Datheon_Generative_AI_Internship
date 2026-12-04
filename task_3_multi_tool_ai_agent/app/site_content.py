@@ -39,7 +39,7 @@ PROFILE = {
 
     "professional_title": (
         "Senior Health Information Management Officer | "
-        "Health Data Analyst | Data Engineer | "
+        "Clinical Data Analyst | Data Engineer | "
         "ML/AI Engineer | LLM Engineer"
     ),
 
