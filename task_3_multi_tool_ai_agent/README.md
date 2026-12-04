@@ -16,10 +16,13 @@ The application combines conversational AI, mathematical computation and healthc
 
 Powered by Google Gemini, the agent interprets user questions, determines when to use available tools, retrieves relevant information from a local healthcare knowledge base and generates natural-language responses.
 
-The application provides two interfaces:
+The project provides three main web pages and two interaction modes:
 
-* **Flask Web Application:** An interactive browser-based chatbot with a responsive Bootstrap interface.
-* **Command-Line Interface:** A terminal-based interface for interacting with the AI agent.
+* **Home:** Introduces the application and its capabilities.
+* **About Me:** Presents the developer's professional profile, education, experience, specialisations and technical skills.
+* **AI Assistant:** Provides an interactive chatbot for healthcare knowledge, calculations and general conversation.
+* **Flask Web Application:** Provides the browser-based interface and API.
+* **Command-Line Interface:** Provides terminal-based interaction with the AI agent.
 
 The project demonstrates practical applications of Generative AI, intelligent tool integration and healthcare information support.
 
@@ -30,9 +33,11 @@ The project demonstrates practical applications of Generative AI, intelligent to
 * **Healthcare Knowledge Search:** Retrieves relevant information from a locally maintained healthcare knowledge base.
 * **Autonomous Tool Selection:** Uses LangChain to determine which registered tool is appropriate for a request.
 * **Flask Web Application:** Provides a browser-based chatbot and landing page.
+* **Developer Profile:** Includes a dedicated About Me page with centrally managed professional information.
 * **Interactive Chat Interface:** Supports suggested questions, conversation clearing and responsive message handling.
 * **Markdown Response Rendering:** Formats headings, bold text, lists, code blocks and other Markdown elements.
 * **Safe Arithmetic Evaluation:** Uses Python AST-based evaluation rather than unrestricted expression execution.
+* **Responsive User Interface:** Uses Bootstrap 5 and custom CSS.
 * **Responsible AI Safeguards:** Designed for educational and informational support, not clinical diagnosis or treatment.
 
 ## Technology Stack
@@ -45,10 +50,13 @@ The project demonstrates practical applications of Generative AI, intelligent to
 | langchain-google-genai | Gemini integration                          |
 | Flask                  | Web application and API backend             |
 | Bootstrap 5            | Responsive user interface                   |
+| Bootstrap Icons        | Interface icons                             |
 | HTML5                  | Web page structure                          |
 | CSS3                   | Custom application styling                  |
 | JavaScript             | Interactive chat functionality              |
+| Jinja2                 | Server-side HTML templating                 |
 | python-dotenv          | Environment variable management             |
+| Gunicorn               | Production WSGI server                      |
 
 ## Project Architecture
 
@@ -83,7 +91,8 @@ task_3_multi_tool_ai_agent/
 ├── app/
 │   ├── __init__.py
 │   ├── agent.py
-│   └── prompts.py
+│   ├── prompts.py
+│   └── site_content.py
 │
 ├── knowledge_base/
 │   └── healthcare_knowledge.txt
@@ -91,13 +100,16 @@ task_3_multi_tool_ai_agent/
 ├── static/
 │   ├── css/
 │   │   └── style.css
-│   └── js/
-│       └── chat.js
+│   ├── js/
+│   │   └── chat.js
+│   └── images/
+│       └── about-me.jpg
 │
 ├── templates/
 │   ├── base.html
 │   ├── index.html
-│   └── chat.html
+│   ├── chat.html
+│   └── about.html
 │
 ├── tools/
 │   ├── __init__.py
@@ -111,6 +123,22 @@ task_3_multi_tool_ai_agent/
 ├── requirements.txt
 └── structure.txt
 ```
+
+### Centralised Application Content
+
+The application uses `<span>app/site_content.py</span>` to manage website content and developer information centrally.
+
+This includes:
+
+* Site configuration and branding.
+* Developer profile and biography.
+* Education and professional registration.
+* Professional experience.
+* Technical skills and specialisations.
+* Professional interests and vision.
+* About page content.
+
+This approach separates application content from presentation templates and makes future content updates easier.
 
 ## Healthcare Knowledge Base
 
@@ -171,7 +199,7 @@ pip install -r requirements.txt
 
 ### 4. Configure Environment Variables
 
-Create a `<span>.env</span>` file in the project directory.
+Create a `<span>.env</span>` file in the Task 3 project directory.
 
 Add the following:
 
@@ -182,7 +210,7 @@ GEMINI_MODEL=gemini-3.1-flash-lite
 
 Replace the placeholder with your own Google Gemini API key.
 
-**Security Notice:** Never upload your actual `<span>.env</span>` file or API key to GitHub. The project `<span>.gitignore</span>` excludes environment secrets.
+**Security Notice:** Never upload your actual `<span>.env</span>` file or API key to GitHub. The project's `<span>.gitignore</span>` excludes environment secrets.
 
 ### 5. Run the Flask Web Application
 
@@ -194,17 +222,12 @@ python -m api.flask_app
 
 Open the application in your browser:
 
-**Landing Page**
-
-[http://127.0.0.1:8765/](http://127.0.0.1:8765/)
-
-**AI Chat Interface**
-
-[http://127.0.0.1:8765/chat](http://127.0.0.1:8765/chat)
-
-**Health Check Endpoint**
-
-[http://127.0.0.1:8765/health](http://127.0.0.1:8765/health)
+| Page              | Local URL                                                 |
+| ----------------- | --------------------------------------------------------- |
+| Home              | [http://127.0.0.1:8765/](http://127.0.0.1:8765/)             |
+| About Me          | [http://127.0.0.1:8765/about](http://127.0.0.1:8765/about)   |
+| AI Chat Interface | [http://127.0.0.1:8765/chat](http://127.0.0.1:8765/chat)     |
+| Health Check      | [http://127.0.0.1:8765/health](http://127.0.0.1:8765/health) |
 
 The Flask development server uses port `<span>8765</span>` in the current configuration.
 
@@ -225,6 +248,7 @@ The Flask application exposes the following endpoints:
 | Endpoint                 | Method | Description                                                |
 | ------------------------ | ------ | ---------------------------------------------------------- |
 | `<span>/</span>`       | GET    | Displays the application landing page.                     |
+| `<span>/about</span>`  | GET    | Displays the developer's professional profile.             |
 | `<span>/chat</span>`   | GET    | Displays the AI chat interface.                            |
 | `<span>/chat</span>`   | POST   | Sends a question to the AI agent and returns its response. |
 | `<span>/health</span>` | GET    | Returns the application health status.                     |
@@ -243,7 +267,7 @@ The Flask application exposes the following endpoints:
 {
     "status": "success",
     "question": "What is Health Information Management?",
-    "answer": "Health Information Management is the practice of managing, organizing, coding, and maintaining healthcare information.",
+    "answer": "Health Information Management is the practice of managing, organising, coding, and maintaining healthcare information.",
     "product": "BGIE™ Healthcare Multi-Tool AI Agent"
 }
 ```
@@ -303,31 +327,21 @@ The BGIE™ Healthcare Multi-Tool AI Agent identifies itself and its developer, 
 
 The application has been tested locally.
 
-### Functional Tests
-
-| Test                    | Input                                     | Result              |
-| ----------------------- | ----------------------------------------- | ------------------- |
-| Agent identity          | Who are you?                              | Successful response |
-| HIM knowledge           | What is Health Information Management?    | Successful response |
-| Healthcare data quality | Six dimensions of healthcare data quality | Successful response |
-| Calculator              | 15% of 40,000                             | 6,000               |
-| Calculator              | 20% of 240,000                            | 48,000              |
-| Calculator              | 15% of 240,000                            | 36,000              |
-
 ### Flask Endpoint Tests
 
-The Flask test client can verify the application routes:
+The Flask test client can verify all four application routes:
 
 ```
-python -c "from api.flask_app import app; client=app.test_client(); print('HOME:', client.get('/').status_code); print('CHAT:', client.get('/chat').status_code); print('HEALTH:', client.get('/health').status_code)"
+python -c "from api.flask_app import app; c=app.test_client(); routes=['/','/about','/chat','/health']; [print(f'{r}: {c.get(r).status_code}') for r in routes]"
 ```
 
-Expected output:
+Validated output:
 
 ```
-HOME: 200
-CHAT: 200
-HEALTH: 200
+/: 200
+/about: 200
+/chat: 200
+/health: 200
 ```
 
 ### Dependency Validation
@@ -341,6 +355,45 @@ Expected output:
 ```
 No broken requirements found.
 ```
+
+### Environment Security Check
+
+```
+git check-ignore .env
+```
+
+Expected output:
+
+```
+.env
+```
+
+## Deployment on Render
+
+The application can be deployed as a Python web service on Render.
+
+### Build Command
+
+```
+pip install -r requirements.txt
+```
+
+### Start Command
+
+```
+gunicorn api.flask_app:app
+```
+
+### Environment Variables
+
+Configure the following environment variables in the Render service settings:
+
+| Variable                        | Value                                  |
+| ------------------------------- | -------------------------------------- |
+| `<span>GEMINI_API_KEY</span>` | Your Google Gemini API key             |
+| `<span>GEMINI_MODEL</span>`   | `<span>gemini-3.1-flash-lite</span>` |
+
+Do not commit API keys or other secrets to the repository.
 
 ## Responsible AI and Limitations
 
@@ -360,7 +413,7 @@ No broken requirements found.
 * Improved source attribution and answer traceability.
 * Automated evaluation and testing.
 * Conversation history and session management.
-* Production deployment with an appropriate WSGI server.
+* Further production monitoring and deployment improvements.
 
 ## Author
 
@@ -376,15 +429,4 @@ No broken requirements found.
 
 ---
 
-*Built to demonstrate practical applications of Generative AI, LangChain agents, Python tool integration and healthcare information technology.*task_4_streamlit_chatbot/
-│
-├── .streamlit/
-├── app/
-│   ├── __init__.py
-│   └── chatbot.py
-│
-├── streamlit_app.py
-├── requirements.txt
-├── README.md
-├── .env.example
-└── .gitignore
+*Built to demonstrate practical applications of Generative AI, LangChain agents, Python tool integration and healthcare information technology.*
