@@ -1,88 +1,215 @@
 
 # BGIE™ Healthcare Multi-Tool AI Agent
 
-**An AI-powered healthcare knowledge assistant and mathematical problem-solving agent built with Python, LangChain, Google Gemini and Flask.**
+**Healthcare Knowledge. Intelligent Assistance. Practical AI Solutions.**
 
-Developed by **Omobuwa Blessed Adeoye**
-Organisation: **Blessedera GlowTechies Innovative Enterprises™**
+An intelligent healthcare multi-tool AI agent developed as part of the  **Datheon Generative AI Internship – Task 3** . The application combines conversational artificial intelligence, healthcare knowledge retrieval, and mathematical computation through a LangChain-powered agent integrated with Google Gemini.
+
+The project demonstrates how multiple specialised tools can be integrated into a single AI application to support healthcare knowledge access, information retrieval, and general-purpose assistance.
+
+---
+
+## Table of Contents
+
+1. [Project Overview](#project-overview)
+2. [Key Features](#key-features)
+3. [Technology Stack](#technology-stack)
+4. [Application Architecture](#application-architecture)
+5. [Available AI Tools](#available-ai-tools)
+6. [Project Structure](#project-structure)
+7. [Centralised Website Content](#centralised-website-content)
+8. [Healthcare Knowledge Base](#healthcare-knowledge-base)
+9. [Installation and Setup](#installation-and-setup)
+10. [Environment Configuration](#environment-configuration)
+11. [Running the Application](#running-the-application)
+12. [Application Routes and API Endpoints](#application-routes-and-api-endpoints)
+13. [Example Interactions](#example-interactions)
+14. [Testing and Validation](#testing-and-validation)
+15. [Deployment on Render](#deployment-on-render)
+16. [Responsible AI and Limitations](#responsible-ai-and-limitations)
+17. [Future Improvements](#future-improvements)
+18. [Author](#author)
 
 ---
 
 ## Project Overview
 
-The BGIE™ Healthcare Multi-Tool AI Agent is a Python-based Generative AI application developed as part of the Datheon Python + Generative AI & LangChain Internship.
+The **BGIE™ Healthcare Multi-Tool AI Agent** is a web-based artificial intelligence application that enables users to interact with an AI assistant capable of using multiple specialised tools.
 
-The application combines conversational AI, mathematical computation and healthcare knowledge retrieval through a LangChain-powered multi-tool agent.
+Instead of relying exclusively on the language model's generated responses, the application provides an agent that can select and use available tools to handle different categories of requests.
 
-Powered by Google Gemini, the agent interprets user questions, determines when to use available tools, retrieves relevant information from a local healthcare knowledge base and generates natural-language responses.
+The application currently integrates:
 
-The project provides three main web pages and two interaction modes:
+* A calculator tool for mathematical computations.
+* A healthcare knowledge search tool for retrieving information from a local knowledge base.
+* A conversational AI interface powered by Google Gemini.
+* LangChain for agent orchestration and tool integration.
+* Flask for the web application and HTTP API.
+* A centralised content configuration for website identity and developer profile information.
 
-* **Home:** Introduces the application and its capabilities.
-* **About Me:** Presents the developer's professional profile, education, experience, specialisations and technical skills.
-* **AI Assistant:** Provides an interactive chatbot for healthcare knowledge, calculations and general conversation.
-* **Flask Web Application:** Provides the browser-based interface and API.
-* **Command-Line Interface:** Provides terminal-based interaction with the AI agent.
-
-The project demonstrates practical applications of Generative AI, intelligent tool integration and healthcare information support.
+The project demonstrates the practical integration of Large Language Models (LLMs), tool calling, retrieval-based information access, and web application development.
 
 ## Key Features
 
-* **Conversational AI:** Generates natural-language responses using Google Gemini.
-* **Mathematical Calculations:** Performs arithmetic operations through a dedicated calculator tool.
-* **Healthcare Knowledge Search:** Retrieves relevant information from a locally maintained healthcare knowledge base.
-* **Autonomous Tool Selection:** Uses LangChain to determine which registered tool is appropriate for a request.
-* **Flask Web Application:** Provides a browser-based chatbot and landing page.
-* **Developer Profile:** Includes a dedicated About Me page with centrally managed professional information.
-* **Interactive Chat Interface:** Supports suggested questions, conversation clearing and responsive message handling.
-* **Markdown Response Rendering:** Formats headings, bold text, lists, code blocks and other Markdown elements.
-* **Safe Arithmetic Evaluation:** Uses Python AST-based evaluation rather than unrestricted expression execution.
-* **Responsive User Interface:** Uses Bootstrap 5 and custom CSS.
-* **Responsible AI Safeguards:** Designed for educational and informational support, not clinical diagnosis or treatment.
+### 1. Multi-Tool AI Agent
+
+An intelligent agent that can determine when to use available tools to respond to user requests.
+
+### 2. Healthcare Knowledge Search
+
+Retrieves relevant information from a locally maintained healthcare knowledge base.
+
+### 3. Mathematical Computation
+
+Provides a calculator tool for performing supported mathematical operations.
+
+### 4. Conversational AI
+
+Uses Google Gemini through LangChain to interpret user requests and generate responses.
+
+### 5. Web-Based Chat Interface
+
+Provides an interactive interface for submitting questions and receiving AI-generated responses.
+
+### 6. Developer Profile and About Me Page
+
+Includes a dedicated About Me page presenting the developer's professional profile, education, experience, specialisations, technical skills, organisations, and professional vision.
+
+### 7. Centralised Website Configuration
+
+Website identity, profile information, professional experience, specialisations, navigation-related content, and footer information are managed centrally through `<span>app/site_content.py</span>`.
+
+### 8. REST-Style Application Endpoints
+
+Provides HTTP routes for the web interface, chat interaction, and application health monitoring.
+
+### 9. Cross-Platform Deployment Support
+
+Uses Waitress for local Windows testing and Gunicorn as the production WSGI server on Render.
+
+---
 
 ## Technology Stack
 
-| Technology             | Purpose                                     |
-| ---------------------- | ------------------------------------------- |
-| Python 3.12            | Core application development                |
-| LangChain              | AI agent orchestration and tool integration |
-| Google Gemini          | Large language model                        |
-| langchain-google-genai | Gemini integration                          |
-| Flask                  | Web application and API backend             |
-| Bootstrap 5            | Responsive user interface                   |
-| Bootstrap Icons        | Interface icons                             |
-| HTML5                  | Web page structure                          |
-| CSS3                   | Custom application styling                  |
-| JavaScript             | Interactive chat functionality              |
-| Jinja2                 | Server-side HTML templating                 |
-| python-dotenv          | Environment variable management             |
-| Gunicorn               | Production WSGI server                      |
+| Technology      | Purpose                                     |
+| --------------- | ------------------------------------------- |
+| Python 3.12     | Core programming language                   |
+| LangChain       | AI agent orchestration and tool integration |
+| Google Gemini   | Large Language Model                        |
+| Flask           | Web application and HTTP API                |
+| Waitress        | Windows-compatible local WSGI server        |
+| Gunicorn        | Production WSGI server                      |
+| Python-dotenv   | Environment variable management             |
+| HTML5           | Web page structure                          |
+| CSS3            | Application styling                         |
+| JavaScript      | Chat interface interactions                 |
+| Bootstrap       | Responsive interface components             |
+| Bootstrap Icons | Interface icons                             |
+| Git and GitHub  | Version control and source code management  |
+| Render          | Cloud application deployment                |
 
-## Project Architecture
+---
 
-The application uses a tool-using AI agent architecture.
+## Application Architecture
 
-### How It Works
+The application follows a modular Python project structure that separates the web interface, AI agent, tools, configuration, and static assets.
 
-1. A user submits a question through the Flask chatbot or command-line interface.
-2. LangChain passes the request to the Google Gemini model.
-3. The agent determines whether a registered tool is needed.
-4. The calculator or healthcare knowledge search tool executes the appropriate operation.
-5. The tool result is returned to the agent.
-6. Gemini generates a natural-language response.
-7. The response is displayed through the web interface or command-line interface.
+### Architecture Overview
 
-### Available Tools
+```
+                    USER
+                      |
+                      v
+              FLASK WEB INTERFACE
+                      |
+                      v
+               CHAT API ROUTE
+                      |
+                      v
+              LANGCHAIN AI AGENT
+                      |
+                      v
+              GOOGLE GEMINI LLM
+                      |
+           +----------+----------+
+           |          |          |
+           v          v          v
+       CALCULATOR  HEALTHCARE  CONVERSATIONAL
+         TOOL       SEARCH        RESPONSE
+                      |
+                      v
+              LOCAL KNOWLEDGE BASE
+                      |
+                      v
+              RESPONSE TO USER
+```
 
-| Tool                                         | Purpose                                                                    |
-| -------------------------------------------- | -------------------------------------------------------------------------- |
-| `<span>calculator</span>`                  | Performs mathematical calculations using a safe arithmetic evaluator.      |
-| `<span>healthcare_knowledge_search</span>` | Searches the local healthcare knowledge base for relevant HIM information. |
+### Main Application Components
+
+**Flask Application**
+
+Handles HTTP requests, serves templates and static assets, and exposes the application's routes.
+
+**AI Agent**
+
+Coordinates the language model and available tools to process user requests.
+
+**Prompt Configuration**
+
+Contains instructions that guide the agent's behaviour and response generation.
+
+**Specialised Tools**
+
+Provide mathematical computation and healthcare knowledge retrieval capabilities.
+
+**Centralised Content Configuration**
+
+Stores website identity, developer profile, professional experience, technical skills, and About Me page content.
+
+---
+
+## Available AI Tools
+
+The application integrates the following specialised tools.
+
+### 1. Calculator Tool
+
+**File:**`<span>tools/calculator.py</span>`
+
+Provides mathematical computation capabilities for supported arithmetic expressions.
+
+The AI agent can use this tool when a request requires a calculation rather than relying entirely on generated text.
+
+### 2. Healthcare Knowledge Search Tool
+
+**File:**`<span>tools/knowledge_search.py</span>`
+
+Searches the local healthcare knowledge base for relevant information.
+
+The tool supports healthcare-related information retrieval by identifying relevant content from the available knowledge source.
+
+**Knowledge source:**`<span>knowledge_base/healthcare_knowledge.txt</span>`
+
+### 3. Conversational AI
+
+The Google Gemini language model provides natural-language understanding and response generation.
+
+The agent uses the language model to interpret user requests, determine when a tool is appropriate, and formulate responses.
+
+---
 
 ## Project Structure
 
 ```
 task_3_multi_tool_ai_agent/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── main.py
+├── README.md
+├── requirements.txt
+├── structure.txt
 │
 ├── api/
 │   ├── __init__.py
@@ -100,8 +227,10 @@ task_3_multi_tool_ai_agent/
 ├── static/
 │   ├── css/
 │   │   └── style.css
+│   │
 │   ├── js/
 │   │   └── chat.js
+│   │
 │   └── images/
 │       └── about-me.jpg
 │
@@ -111,61 +240,90 @@ task_3_multi_tool_ai_agent/
 │   ├── chat.html
 │   └── about.html
 │
-├── tools/
-│   ├── __init__.py
-│   ├── calculator.py
-│   └── knowledge_search.py
-│
-├── .env.example
-├── .gitignore
-├── main.py
-├── README.md
-├── requirements.txt
-└── structure.txt
+└── tools/
+    ├── __init__.py
+    ├── calculator.py
+    └── knowledge_search.py
 ```
 
-### Centralised Application Content
+### Directory Responsibilities
 
-The application uses `<span>app/site_content.py</span>` to manage website content and developer information centrally.
+| Directory/File                    | Responsibility                                 |
+| --------------------------------- | ---------------------------------------------- |
+| `<span>api/</span>`             | Flask application and HTTP routes              |
+| `<span>app/</span>`             | AI agent, prompts, and centralised content     |
+| `<span>knowledge_base/</span>`  | Local healthcare knowledge source              |
+| `<span>static/css/</span>`      | Application stylesheets                        |
+| `<span>static/js/</span>`       | Client-side chat interactions                  |
+| `<span>static/images/</span>`   | Application images and developer profile image |
+| `<span>templates/</span>`       | Flask HTML templates                           |
+| `<span>tools/</span>`           | Specialised AI tools                           |
+| `<span>main.py</span>`          | Application entry point                        |
+| `<span>requirements.txt</span>` | Python dependencies                            |
+| `<span>.env.example</span>`     | Environment variable template                  |
+| `<span>structure.txt</span>`    | Project structure documentation                |
 
-This includes:
+---
 
-* Site configuration and branding.
-* Developer profile and biography.
-* Education and professional registration.
-* Professional experience.
-* Technical skills and specialisations.
-* Professional interests and vision.
-* About page content.
+## Centralised Website Content
 
-This approach separates application content from presentation templates and makes future content updates easier.
+The application uses:
+
+`<span>app/site_content.py</span>`
+
+This module serves as the central configuration for the website's identity and developer profile.
+
+It contains:
+
+* `<span>SITE_CONFIG</span>` – application name, brand, tagline, description, developer, organisation, and year.
+* `<span>PROFILE</span>` – developer identity, professional title, summary, biography, education, and professional registration.
+* `<span>ORGANISATIONS</span>` – professional workplace and technology organisation information.
+* `<span>EXPERIENCE</span>` – professional employment history.
+* `<span>SPECIALISATIONS</span>` – professional areas and descriptions.
+* `<span>TECHNICAL_SKILLS</span>` – technical skills and technologies.
+* `<span>PROFESSIONAL_INTERESTS</span>` – areas of professional and technology interest.
+* `<span>PROFESSIONAL_VISION</span>` – long-term professional vision.
+* `<span>ABOUT_PAGE</span>` – About Me page content and section configuration.
+* `<span>FOOTER</span>` – footer information and copyright configuration.
+
+This approach separates website content from presentation templates, making profile updates and content maintenance easier.
+
+### Developer Professional Positioning
+
+The About Me page presents the developer's professional background across:
+
+* Senior Health Information Management Officer
+* Clinical Data Analyst
+* Data Engineer
+* ML/AI Engineer
+* LLM Engineer
+
+It also highlights the relationship between Health Information Management and Health Informatics, healthcare information services, clinical data analytics, and the development of AI-powered applications.
+
+---
 
 ## Healthcare Knowledge Base
 
-The local knowledge base contains educational information covering:
+**File:**`<span>knowledge_base/healthcare_knowledge.txt</span>`
 
-* Health Information Management fundamentals.
-* Healthcare data quality dimensions.
-* Clinical coding.
-* Information governance.
-* Electronic Health Records (EHR).
-* Healthcare information confidentiality.
-* HIM professional responsibilities.
+The knowledge base provides the healthcare information source used by the healthcare knowledge search tool.
 
-The knowledge base is stored in:
+The application searches this local resource when the agent determines that a healthcare knowledge retrieval request is appropriate.
 
-`<span>knowledge_base/healthcare_knowledge.txt</span>`
+The knowledge base can be extended with additional healthcare information resources as the project evolves.
 
-Additional educational reference materials can be incorporated as the project evolves.
+---
 
 ## Installation and Setup
 
 ### Prerequisites
 
-* Python 3.12 or compatible Python version.
-* Google Gemini API key.
-* Git (for cloning the repository).
-* Internet connection for Gemini API access.
+Ensure that the following are installed:
+
+* Python 3.12 or a compatible Python version.
+* pip.
+* Git.
+* A Google Gemini API key.
 
 ### 1. Clone the Repository
 
@@ -173,169 +331,181 @@ Additional educational reference materials can be incorporated as the project ev
 git clone https://github.com/blessed1adeoye/Datheon_Generative_AI_Internship.git
 ```
 
-Navigate to the Task 3 directory:
+### 2. Navigate to the Task 3 Directory
 
 ```
 cd Datheon_Generative_AI_Internship\task_3_multi_tool_ai_agent
 ```
 
-### 2. Create a Virtual Environment
+### 3. Create a Virtual Environment
 
 ```
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Virtual Environment
 
 ```
 venv\Scripts\activate
 ```
 
-### 3. Install Dependencies
+### 5. Upgrade pip
+
+```
+python -m pip install --upgrade pip
+```
+
+### 6. Install Dependencies
 
 ```
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
+---
 
-Create a `<span>.env</span>` file in the Task 3 project directory.
+## Environment Configuration
 
-Add the following:
+Create a `<span>.env</span>` file in the Task 3 project root.
+
+Use `<span>.env.example</span>` as the configuration template.
+
+Example:
 
 ```
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=your_google_gemini_api_key
 GEMINI_MODEL=gemini-3.1-flash-lite
 ```
 
-Replace the placeholder with your own Google Gemini API key.
+Replace the placeholder API key with your own valid Google Gemini API key.
 
-**Security Notice:** Never upload your actual `<span>.env</span>` file or API key to GitHub. The project's `<span>.gitignore</span>` excludes environment secrets.
+**Security note:** Never commit your actual `<span>.env</span>` file or expose your API key in source code, screenshots, logs, or public repositories.
 
-### 5. Run the Flask Web Application
+The `<span>.gitignore</span>` file should exclude `<span>.env</span>` and other sensitive or generated files.
 
-From the Task 3 project directory:
+---
+
+## Running the Application
+
+### Local Development on Windows
+
+The application uses Waitress as its Windows-compatible WSGI server.
+
+From the Task 3 project directory, with the virtual environment activated, run:
 
 ```
-python -m api.flask_app
+waitress-serve --host=127.0.0.1 --port=8765 api.flask_app:app
 ```
 
 Open the application in your browser:
 
-| Page              | Local URL                                                 |
-| ----------------- | --------------------------------------------------------- |
-| Home              | [http://127.0.0.1:8765/](http://127.0.0.1:8765/)             |
-| About Me          | [http://127.0.0.1:8765/about](http://127.0.0.1:8765/about)   |
-| AI Chat Interface | [http://127.0.0.1:8765/chat](http://127.0.0.1:8765/chat)     |
-| Health Check      | [http://127.0.0.1:8765/health](http://127.0.0.1:8765/health) |
+[**http://127.0.0.1:8765/**](http://127.0.0.1:8765/)
 
-The Flask development server uses port `<span>8765</span>` in the current configuration.
+### Available Local Pages
 
-### 6. Run the Command-Line Interface
+| Page         | URL                                           |
+| ------------ | --------------------------------------------- |
+| Home         | `<span>http://127.0.0.1:8765/</span>`       |
+| About Me     | `<span>http://127.0.0.1:8765/about</span>`  |
+| AI Assistant | `<span>http://127.0.0.1:8765/chat</span>`   |
+| Health Check | `<span>http://127.0.0.1:8765/health</span>` |
 
-The original command-line interface is also available:
+---
 
-```
-python main.py
-```
+## Application Routes and API Endpoints
 
-This provides an alternative way to interact with the same AI agent.
+The Flask application exposes the following routes.
 
-## API Endpoints
+| Method | Endpoint                 | Description                                      |
+| ------ | ------------------------ | ------------------------------------------------ |
+| GET    | `<span>/</span>`       | Displays the home page                           |
+| GET    | `<span>/about</span>`  | Displays the developer's About Me page           |
+| GET    | `<span>/chat</span>`   | Displays the AI assistant interface              |
+| POST   | `<span>/chat</span>`   | Processes chat requests and returns AI responses |
+| GET    | `<span>/health</span>` | Provides an application health-check response    |
 
-The Flask application exposes the following endpoints:
+### Health Check
 
-| Endpoint                 | Method | Description                                                |
-| ------------------------ | ------ | ---------------------------------------------------------- |
-| `<span>/</span>`       | GET    | Displays the application landing page.                     |
-| `<span>/about</span>`  | GET    | Displays the developer's professional profile.             |
-| `<span>/chat</span>`   | GET    | Displays the AI chat interface.                            |
-| `<span>/chat</span>`   | POST   | Sends a question to the AI agent and returns its response. |
-| `<span>/health</span>` | GET    | Returns the application health status.                     |
+The health endpoint can be used to confirm that the Flask application is responding.
 
-### Example Chat API Request
+Local request:
 
 ```
-{
-    "question": "What is Health Information Management?"
-}
+http://127.0.0.1:8765/health
 ```
 
-### Example Successful Response
+Deployed request:
 
 ```
-{
-    "status": "success",
-    "question": "What is Health Information Management?",
-    "answer": "Health Information Management is the practice of managing, organising, coding, and maintaining healthcare information.",
-    "product": "BGIE™ Healthcare Multi-Tool AI Agent"
-}
+https://datheon-task-3-multi-tool-ai-agent.onrender.com/health
 ```
 
-The actual answer is generated dynamically by the AI agent.
+---
 
 ## Example Interactions
 
-### 1. Healthcare Knowledge
+The following examples illustrate the intended capabilities of the application.
+
+### Example 1: Mathematical Computation
 
 **User:**
-
-What are the six dimensions of healthcare data quality?
-
-**Expected concepts:**
-
-1. Accuracy
-2. Completeness
-3. Consistency
-4. Timeliness
-5. Validity
-6. Uniqueness
-
-### 2. Mathematical Calculation
-
-**User:**
-
-Calculate 15% of 240000.
-
-**Expected result:**
 
 ```
-15% of 240,000 is 36,000.
+What is 250 multiplied by 48?
 ```
 
-### 3. Health Information Management
+**Expected capability:**
+
+The agent can use the calculator tool to perform the computation and return the result.
+
+### Example 2: Healthcare Knowledge Retrieval
 
 **User:**
 
+```
 What is Health Information Management?
+```
 
-**Expected response:**
+**Expected capability:**
 
-An explanation of HIM, including health records administration, clinical documentation, clinical coding, healthcare data quality, information governance and confidentiality.
+The agent can use the healthcare knowledge search tool to retrieve relevant information from the local healthcare knowledge base.
 
-### 4. General Conversation
+### Example 3: General Conversational Assistance
 
 **User:**
 
-Who are you?
+```
+Explain how artificial intelligence can support healthcare information management.
+```
 
-**Expected response:**
+**Expected capability:**
 
-The BGIE™ Healthcare Multi-Tool AI Agent identifies itself and its developer, Omobuwa Blessed Adeoye, and its organisation, Blessedera GlowTechies Innovative Enterprises™.
+The Gemini-powered agent generates a conversational response based on the user's request and its available instructions.
+
+*Actual responses depend on the configured language model, available knowledge-base content, and tool execution.*
+
+---
 
 ## Testing and Validation
 
-The application has been tested locally.
+The application can be validated through Python compilation checks and Flask's test client.
 
-### Flask Endpoint Tests
+### 1. Compile Python Modules
 
-The Flask test client can verify all four application routes:
+From the project root:
 
 ```
-python -c "from api.flask_app import app; c=app.test_client(); routes=['/','/about','/chat','/health']; [print(f'{r}: {c.get(r).status_code}') for r in routes]"
+python -m compileall api app tools main.py
 ```
 
-Validated output:
+### 2. Test Application Routes
+
+Run:
+
+```
+python -c "from api.flask_app import app; c=app.test_client(); routes=['/','/about','/chat','/health']; [print(f'{route}: {c.get(route).status_code}') for route in routes]"
+```
+
+Expected result:
 
 ```
 /: 200
@@ -344,89 +514,139 @@ Validated output:
 /health: 200
 ```
 
-### Dependency Validation
+### 3. Test the About Me Page
+
+Run:
 
 ```
-pip check
+python -c "from api.flask_app import app; c=app.test_client(); r=c.get('/about'); print('ABOUT STATUS:', r.status_code); print('BOOTSTRAP ICONS:', b'bi-hospital' in r.data); print('EDUCATION:', b'Houdegbe North American University' in r.data); print('REGISTRATION:', b'HRORBN' in r.data)"
 ```
 
-Expected output:
+Expected checks:
 
 ```
-No broken requirements found.
+ABOUT STATUS: 200
+BOOTSTRAP ICONS: True
+EDUCATION: True
+REGISTRATION: True
 ```
 
-### Environment Security Check
+### 4. Test the Live Application
 
-```
-git check-ignore .env
-```
+Visit the deployed application and verify:
 
-Expected output:
+* The home page loads successfully.
+* The About Me page displays the developer profile.
+* The AI Assistant page loads.
+* Chat requests are processed.
+* The health endpoint responds successfully.
+* Static assets, including CSS, JavaScript, and the profile image, load correctly.
 
-```
-.env
-```
+---
 
 ## Deployment on Render
 
-The application can be deployed as a Python web service on Render.
+The application is deployed using Render as a Python web service.
 
-### Build Command
+### Live Application
 
-```
-pip install -r requirements.txt
-```
+[**https://datheon-task-3-multi-tool-ai-agent.onrender.com**](https://datheon-task-3-multi-tool-ai-agent.onrender.com)
 
-### Start Command
+### Deployment Configuration
 
-```
-gunicorn api.flask_app:app
-```
+| Setting        | Configuration                                                    |
+| -------------- | ---------------------------------------------------------------- |
+| Service Name   | `<span>datheon-task-3-multi-tool-ai-agent</span>`              |
+| Repository     | `<span>blessed1adeoye/Datheon_Generative_AI_Internship</span>` |
+| Branch         | `<span>main</span>`                                            |
+| Runtime        | Python 3                                                         |
+| Root Directory | `<span>task_3_multi_tool_ai_agent/</span>`                     |
+| Build Command  | `<span>pip install -r requirements.txt</span>`                 |
+| Start Command  | `<span>gunicorn api.flask_app:app</span>`                      |
 
 ### Environment Variables
 
-Configure the following environment variables in the Render service settings:
+Configure the following environment variables in the Render dashboard:
 
 | Variable                        | Value                                  |
 | ------------------------------- | -------------------------------------- |
 | `<span>GEMINI_API_KEY</span>` | Your Google Gemini API key             |
 | `<span>GEMINI_MODEL</span>`   | `<span>gemini-3.1-flash-lite</span>` |
 
-Do not commit API keys or other secrets to the repository.
+Do not place secret API keys directly in the repository.
+
+### Production Server
+
+The application uses Gunicorn as its production WSGI server.
+
+```
+gunicorn api.flask_app:app
+```
+
+Waitress is used for local Windows testing, while Gunicorn is used for deployment on Render.
+
+---
 
 ## Responsible AI and Limitations
 
-* This application is an educational and informational assistant.
-* It is not a substitute for qualified healthcare professionals.
-* It does not provide medical diagnoses or treatment instructions.
-* It should not be used to process identifiable patient information.
-* Healthcare answers are limited by the quality and coverage of the local knowledge base and the underlying language model.
-* AI-generated responses may contain inaccuracies and should be verified against authoritative references.
-* Mathematical and knowledge-search tools should be validated before use in critical applications.
+This project is an educational and technical demonstration of AI agent development and healthcare knowledge retrieval.
+
+Important considerations:
+
+* AI-generated responses may contain inaccuracies.
+* Retrieved knowledge depends on the quality and completeness of the local knowledge base.
+* Mathematical results depend on the calculator tool's supported operations and input validation.
+* The application is not a substitute for qualified healthcare professionals or clinical judgement.
+* Users should not rely on the application as the sole source for diagnosis, treatment, or other clinical decisions.
+* Sensitive patient information should not be entered into the application unless an appropriately secured and authorised environment has been established.
+
+---
 
 ## Future Improvements
 
-* Document-based Retrieval-Augmented Generation (RAG) integration.
-* Expanded healthcare knowledge base.
-* Additional healthcare data analysis tools.
-* Improved source attribution and answer traceability.
-* Automated evaluation and testing.
-* Conversation history and session management.
-* Further production monitoring and deployment improvements.
+Potential areas for further development include:
+
+* Expanding the healthcare knowledge base.
+* Integrating document-based retrieval and more advanced RAG capabilities.
+* Adding additional specialised AI tools.
+* Improving tool selection and agent evaluation.
+* Introducing conversation history and session management.
+* Adding structured response formats.
+* Implementing authentication and role-based access control.
+* Improving monitoring, logging, and error handling.
+* Integrating healthcare information systems through secure APIs.
+* Developing evaluation datasets for measuring response quality and retrieval accuracy.
+
+---
 
 ## Author
 
 **Omobuwa Blessed Adeoye**
 
+Senior Health Information Management Officer | Clinical Data Analyst | Data Engineer | ML/AI Engineer | LLM Engineer
+
 **Organisation:** Blessedera GlowTechies Innovative Enterprises™
 
-**GitHub:**[https://github.com/blessed1adeoye](https://github.com/blessed1adeoye)
+**Professional Background:** Health Information Management, Health Informatics, Clinical Data Analytics, Data Engineering, and Artificial Intelligence.
 
-**LinkedIn:**[https://www.linkedin.com/in/adeoyeomobuwa/](https://www.linkedin.com/in/adeoyeomobuwa/)
+* **GitHub:**[https://github.com/blessed1adeoye](https://github.com/blessed1adeoye)
+* **LinkedIn:**[https://www.linkedin.com/in/adeoyeomobuwa/](https://www.linkedin.com/in/adeoyeomobuwa/)
 
-**Internship:** Datheon Python + Generative AI & LangChain Internship — Batch 01.
+### Project Information
+
+| Item        | Details                               |
+| ----------- | ------------------------------------- |
+| Internship  | Datheon Generative AI Internship      |
+| Batch       | Batch 01                              |
+| Task        | Task 3 – Multi-Tool AI Agent         |
+| Project     | BGIE™ Healthcare Multi-Tool AI Agent |
+| Application | Flask, LangChain and Google Gemini    |
+| Deployment  | Render                                |
 
 ---
 
-*Built to demonstrate practical applications of Generative AI, LangChain agents, Python tool integration and healthcare information technology.*
+**Developed by BGIE™ – Blessedera GlowTechies Innovative Enterprises**
+
+*Healthcare Knowledge. Intelligent Assistance. Practical AI Solutions.*
+
+© 2026 BGIE™. All rights reserved.
