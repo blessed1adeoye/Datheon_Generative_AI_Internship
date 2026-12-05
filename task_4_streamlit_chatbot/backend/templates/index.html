@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BGIE™ API Studio | Healthcare AI</title>
+
+    <meta
+        name="description"
+        content="BGIE Healthcare AI Chatbot FastAPI dashboard."
+    >
+
+    <meta name="theme-color" content="#111827">
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom stylesheet -->
+    <link
+        href="{{ url_for('static', path='css/style.css') }}"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- ===================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand-area">
+            <div class="brand-icon">
+                <i class="bi bi-activity"></i>
+            </div>
+
+            <div>
+                <h5>BGIE<span>™</span></h5>
+                <small>Healthcare AI Studio</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+
+            <a
+                href="#overview"
+                class="nav-item active"
+                data-section-nav
+                data-target-section="overview"
+                aria-current="location"
+            >
+                <i class="bi bi-grid-1x2"></i>
+                <span>Overview</span>
+            </a>
+
+            <a
+                href="#api-console"
+                class="nav-item"
+                data-section-nav
+                data-target-section="api-console"
+            >
+                <i class="bi bi-terminal"></i>
+                <span>API Console</span>
+            </a>
+
+            <a
+                href="#conversation-archive"
+                class="nav-item"
+                data-section-nav
+                data-target-section="conversation-archive"
+            >
+                <i class="bi bi-archive"></i>
+                <span>Conversation Archive</span>
+            </a>
+
+            <a href="/docs" target="_blank" rel="noopener noreferrer" class="nav-item">
+                <i class="bi bi-braces"></i>
+                <span>Swagger Docs</span>
+                <i class="bi bi-box-arrow-up-right ms-auto"></i>
+            </a>
+
+            <a href="/redoc" target="_blank" rel="noopener noreferrer" class="nav-item">
+                <i class="bi bi-journal-code"></i>
+                <span>ReDoc</span>
+                <i class="bi bi-box-arrow-up-right ms-auto"></i>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+
+        <nav class="sidebar-nav" aria-label="System navigation">
+
+            <a href="/health" target="_blank" rel="noopener noreferrer" class="nav-item">
+                <i class="bi bi-heart-pulse"></i>
+                <span>Health Check</span>
+            </a>
+
+            <a
+                href="#about"
+                class="nav-item"
+                data-section-nav
+                data-target-section="about"
+            >
+                <i class="bi bi-info-circle"></i>
+                <span>About BGIE</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">BA</div>
+
+                <div>
+                    <strong>Omobuwa Blessed Adeoye</strong>
+                    <small>Developer</small>
+                </div>
+            </div>
+
+            <small class="sidebar-copyright">
+                © 2026 BGIE™
+            </small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ===================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ===================================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button
+                    type="button"
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                >
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb-text" id="breadcrumbText">
+                        Workspace / Overview
+                    </div>
+
+                    <h6 class="topbar-title" id="topbarTitle">
+                        API Management
+                    </h6>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="environment-label">
+                    <i class="bi bi-circle-fill"></i>
+                    API ENVIRONMENT
+                </span>
+
+                <span class="version-label">
+                    v{{ app_version }}
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD BODY -->
+        <div class="dashboard-content">
+
+            <!-- ================================================= -->
+            <!-- OVERVIEW -->
+            <!-- ================================================= -->
+
+            <section class="page-intro" id="overview">
+
+                <div>
+                    <span class="eyebrow">
+                        BGIE™ DEVELOPER PLATFORM
+                    </span>
+
+                    <h1>API Dashboard</h1>
+
+                    <p>
+                        Monitor your healthcare AI backend,
+                        inspect API services and test Gemini-powered
+                        conversations.
+                    </p>
+                </div>
+
+                <a
+                    href="/docs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary-custom"
+                >
+                    <i class="bi bi-braces me-2"></i>
+                    Explore API Docs
+                </a>
+
+            </section>
+
+
+            <!-- STATUS BANNER -->
+            <section class="status-banner">
+
+                <div class="status-banner-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+
+                <div class="status-banner-text">
+
+                    <strong>FastAPI application is running</strong>
+
+                    <p>
+                        BGIE Healthcare AI backend is responding
+                        to incoming requests.
+                    </p>
+
+                </div>
+
+                <span class="status-pill">
+                    <span class="status-dot"></span>
+                    OPERATIONAL
+                </span>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- METRIC CARDS -->
+            <!-- ================================================= -->
+
+            <section class="metrics-grid">
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Backend Service</span>
+                        <i class="bi bi-server"></i>
+                    </div>
+
+                    <h3 id="backendStatus">Checking...</h3>
+
+                    <small>FastAPI application</small>
+
+                    <div class="metric-indicator">
+                        <span id="backendDot"></span>
+                        <span id="backendDescription">
+                            Checking health endpoint
+                        </span>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Gemini Integration</span>
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <h3 id="geminiStatus">
+                        {% if api_configured %}
+                            Configured
+                        {% else %}
+                            Not configured
+                        {% endif %}
+                    </h3>
+
+                    <small>Google Gemini SDK</small>
+
+                    <div class="metric-indicator">
+                        <span class="indicator-neutral"></span>
+                        <span>Configuration status only</span>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>AI Model</span>
+                        <i class="bi bi-cpu"></i>
+                    </div>
+
+                    <h3 class="model-name">
+                        {{ gemini_model }}
+                    </h3>
+
+                    <small>Configured Gemini model</small>
+
+                    <div class="metric-indicator">
+                        <span class="indicator-neutral"></span>
+                        <span>Model configuration</span>
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>API Version</span>
+                        <i class="bi bi-code-square"></i>
+                    </div>
+
+                    <h3>{{ app_version }}</h3>
+
+                    <small>Application release</small>
+
+                    <div class="metric-indicator">
+                        <span class="indicator-neutral"></span>
+                        <span>{{ app_name }}</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- API ENDPOINTS -->
+            <!-- ================================================= -->
+
+            <section class="content-section" id="api-endpoints">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h4>API Endpoints</h4>
+                        <p>Available backend resources and routes.</p>
+                    </div>
+
+                    <span class="section-count">
+                        6 ROUTES
+                    </span>
+
+                </div>
+
+
+                <div class="endpoint-list">
+
+                    <div class="endpoint-row">
+                        <span class="method-badge method-get">GET</span>
+
+                        <div class="endpoint-details">
+                            <strong>/</strong>
+                            <small>API dashboard</small>
+                        </div>
+
+                        <span class="endpoint-available">Available</span>
+                    </div>
+
+
+                    <div class="endpoint-row">
+                        <span class="method-badge method-get">GET</span>
+
+                        <div class="endpoint-details">
+                            <strong>/health</strong>
+                            <small>Backend health check</small>
+                        </div>
+
+                        <span class="endpoint-available">Available</span>
+                    </div>
+
+
+                    <div class="endpoint-row">
+                        <span class="method-badge method-post">POST</span>
+
+                        <div class="endpoint-details">
+                            <strong>/chat</strong>
+                            <small>Gemini AI conversation and record persistence</small>
+                        </div>
+
+                        <span class="endpoint-available">Available</span>
+                    </div>
+
+
+                    <div class="endpoint-row">
+                        <span class="method-badge method-get">GET</span>
+
+                        <div class="endpoint-details">
+                            <strong>/api/interactions</strong>
+                            <small>Conversation archive with filters and pagination</small>
+                        </div>
+
+                        <span class="endpoint-available">Available</span>
+                    </div>
+
+
+                    <div class="endpoint-row">
+                        <span class="method-badge method-get">GET</span>
+
+                        <div class="endpoint-details">
+                            <strong>/api/interactions/export</strong>
+                            <small>Download conversation archive as Excel</small>
+                        </div>
+
+                        <span class="endpoint-available">Available</span>
+                    </div>
+
+
+                    <div class="endpoint-row">
+                        <span class="method-badge method-get">GET</span>
+
+                        <div class="endpoint-details">
+                            <strong>/docs</strong>
+                            <small>Interactive Swagger documentation</small>
+                        </div>
+
+                        <a href="/docs" target="_blank" rel="noopener noreferrer" class="endpoint-link">
+                            Open <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- API TESTING CONSOLE -->
+            <!-- ================================================= -->
+
+            <section class="content-section" id="api-console">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h4>API Testing Console</h4>
+                        <p>Send a test message to the Gemini backend.</p>
+                    </div>
+
+                    <span class="console-label">
+                        <i class="bi bi-terminal me-1"></i>
+                        REST CLIENT
+                    </span>
+
+                </div>
+
+
+                <div class="console-card">
+
+                    <div class="console-header">
+
+                        <div>
+                            <span class="method-badge method-post">POST</span>
+                            <strong>/chat</strong>
+                        </div>
+
+                        <span class="console-content-type">
+                            application/json
+                        </span>
+
+                    </div>
+
+
+                    <div class="console-body">
+
+                        <label for="chatMessage">
+                            REQUEST MESSAGE
+                        </label>
+
+                        <textarea
+                            id="chatMessage"
+                            class="form-control console-input"
+                            rows="4"
+                            placeholder="Ask BGIE Healthcare AI a question..."
+                        ></textarea>
+
+                        <div class="console-actions">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary-custom"
+                                id="sendRequestBtn"
+                            >
+                                <i class="bi bi-send me-2"></i>
+                                Send Request
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                id="clearConsoleBtn"
+                            >
+                                <i class="bi bi-trash3 me-2"></i>
+                                Clear
+                            </button>
+
+                        </div>
+
+
+                        <div id="responseArea" class="response-area d-none">
+
+                            <div class="response-heading">
+
+                                <strong>API RESPONSE</strong>
+
+                                <span id="responseStatus">
+                                    Waiting
+                                </span>
+
+                            </div>
+
+                            <pre id="responseOutput"></pre>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- CONVERSATION ARCHIVE -->
+            <!-- ================================================= -->
+
+            <section class="content-section" id="conversation-archive">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h4>
+                            <i class="bi bi-archive me-2"></i>
+                            Conversation Archive
+                        </h4>
+
+                        <p>
+                            Browse centrally stored conversations from
+                            the FastAPI dashboard and Streamlit chatbot.
+                        </p>
+                    </div>
+
+                    <span class="console-label">
+                        <i class="bi bi-database-check me-1"></i>
+                        NEON POSTGRESQL
+                    </span>
+
+                </div>
+
+
+                <!-- ARCHIVE SUMMARY -->
+                <div class="console-card">
+
+                    <div class="console-body">
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                            <div>
+                                <small class="text-muted d-block">
+                                    TOTAL MATCHING RECORDS
+                                </small>
+
+                                <h3 class="mb-0" id="archiveTotal">
+                                    --
+                                </h3>
+                            </div>
+
+                            <span class="text-muted small" id="archivePageInfo">
+                                Loading archive...
+                            </span>
+
+                        </div>
+
+
+                        <!-- FILTERS -->
+                        <div class="row g-3 align-items-end mb-4">
+
+                            <div class="col-12 col-md-4">
+
+                                <label for="archiveStartDate" class="form-label">
+                                    START DATE
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="archiveStartDate"
+                                >
+
+                            </div>
+
+
+                            <div class="col-12 col-md-4">
+
+                                <label for="archiveEndDate" class="form-label">
+                                    END DATE
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="archiveEndDate"
+                                >
+
+                            </div>
+
+
+                            <div class="col-12 col-md-4">
+
+                                <label for="archiveSource" class="form-label">
+                                    CONVERSATION SOURCE
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="archiveSource"
+                                >
+                                    <option value="">All Sources</option>
+                                    <option value="FastAPI Dashboard">
+                                        FastAPI Dashboard
+                                    </option>
+                                    <option value="Streamlit">
+                                        Streamlit
+                                    </option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ACTIONS -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary-custom"
+                                id="archiveFilterBtn"
+                            >
+                                <i class="bi bi-funnel me-2"></i>
+                                Apply Filters
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                id="archiveResetBtn"
+                            >
+                                <i class="bi bi-arrow-counterclockwise me-2"></i>
+                                Reset
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-success"
+                                id="archiveExportBtn"
+                            >
+                                <i class="bi bi-file-earmark-excel me-2"></i>
+                                Export Excel
+                            </button>
+
+                        </div>
+
+
+                        <!-- ARCHIVE STATUS -->
+                        <div
+                            id="archiveStatus"
+                            class="small mb-3"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+
+
+                        <!-- ARCHIVE TABLE -->
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>RECORD</th>
+                                        <th>DATE &amp; TIME</th>
+                                        <th>SOURCE</th>
+                                        <th>SESSION ID</th>
+                                        <th>QUESTION</th>
+                                        <th>AI RESPONSE</th>
+                                        <th>MODEL</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="archiveTableBody">
+
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted py-4">
+                                            Conversation records will appear here.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- PAGINATION -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+
+                            <small
+                                class="text-muted"
+                                id="archivePaginationSummary"
+                            >
+                                No records loaded.
+                            </small>
+
+                            <div class="d-flex gap-2">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    id="archivePrevBtn"
+                                    disabled
+                                >
+                                    <i class="bi bi-chevron-left me-1"></i>
+                                    Previous
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    id="archiveNextBtn"
+                                    disabled
+                                >
+                                    Next
+                                    <i class="bi bi-chevron-right ms-1"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- DOCUMENTATION AND ABOUT -->
+            <!-- ================================================= -->
+
+            <section class="bottom-grid">
+
+                <article class="info-card">
+
+                    <div class="info-card-icon">
+                        <i class="bi bi-book"></i>
+                    </div>
+
+                    <h5>API Documentation</h5>
+
+                    <p>
+                        Explore request schemas, response models
+                        and available API operations.
+                    </p>
+
+                    <a href="/docs" target="_blank" rel="noopener noreferrer">
+                        Open Swagger Documentation
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+
+                </article>
+
+
+                <article class="info-card" id="about">
+
+                    <div class="info-card-icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+
+                    <h5>About BGIE™</h5>
+
+                    <p>
+                        Healthcare information management,
+                        data engineering and artificial intelligence
+                        solutions.
+                    </p>
+
+                    <a
+                        href="https://github.com/blessed1adeoye"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Developer GitHub
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+
+                </article>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- FOOTER -->
+            <!-- ================================================= -->
+
+            <footer class="dashboard-footer">
+
+                <div>
+                    <strong>BGIE™ Healthcare AI Studio</strong>
+                    <span>Built with FastAPI and Google Gemini.</span>
+                </div>
+
+                <span>
+                    Developed by Omobuwa Blessed Adeoye
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- BOOTSTRAP JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+<!-- ========================================================= -->
+<!-- BGIE DASHBOARD JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script src="{{ url_for('static', path='js/main.js') }}" defer></script>
+
+</body>
+</html>
+

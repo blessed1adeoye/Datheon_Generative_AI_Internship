@@ -1,13 +1,20 @@
-# task_4_streamlit_chatbot/streamlit_app.py
+
+"""
+BGIE™ Healthcare AI Chatbot
+Task 4 - Streamlit Frontend
+
+Communicates with the independent FastAPI backend,
+which uses the Google Gemini SDK directly.
+"""
 
 import streamlit as st
 
 from interface.chatbot import get_ai_response
 
 
-# =========================================================
+# ============================================================
 # PAGE CONFIGURATION
-# =========================================================
+# ============================================================
 
 st.set_page_config(
     page_title="BGIE™ Healthcare AI Chatbot",
@@ -17,9 +24,9 @@ st.set_page_config(
 )
 
 
-# =========================================================
+# ============================================================
 # CUSTOM STYLING
-# =========================================================
+# ============================================================
 
 st.markdown(
     """
@@ -59,11 +66,12 @@ st.markdown(
 )
 
 
-# =========================================================
+# ============================================================
 # SESSION STATE
-# =========================================================
+# ============================================================
 
 if "messages" not in st.session_state:
+
     st.session_state.messages = [
         {
             "role": "assistant",
@@ -78,14 +86,16 @@ if "messages" not in st.session_state:
     ]
 
 
-# =========================================================
+# ============================================================
 # SIDEBAR
-# =========================================================
+# ============================================================
 
 with st.sidebar:
 
     st.markdown("## 🏥 BGIE™")
+
     st.caption("Healthcare AI Solutions")
+
     st.divider()
 
     st.markdown("### AI Capabilities")
@@ -93,8 +103,8 @@ with st.sidebar:
     st.markdown(
         """
         - 🧮 Mathematical calculations
-        - 📚 HIM knowledge search
-        - 🏥 Healthcare information management
+        - 📚 Healthcare knowledge assistance
+        - 🏥 Health Information Management
         - 📊 Healthcare data quality
         - 🔐 Information governance
         - 💬 General AI conversations
@@ -107,30 +117,41 @@ with st.sidebar:
 
     st.write(
         "An AI-powered healthcare assistant built with "
-        "Python, Streamlit, LangChain and Google Gemini."
+        "Python, Streamlit, FastAPI and Google Gemini."
     )
 
     st.divider()
 
     st.markdown("### Developer")
+
     st.write("**Omobuwa Blessed Adeoye**")
-    st.caption("Blessedera GlowTechies Innovative Enterprises™")
+
+    st.caption(
+        "Blessedera GlowTechies Innovative Enterprises™"
+    )
 
     st.divider()
 
-    if st.button("🗑️ Clear Conversation", use_container_width=True):
+    if st.button(
+        "🗑️ Clear Conversation",
+        use_container_width=True,
+    ):
+
         st.session_state.messages = [
             {
                 "role": "assistant",
-                "content": "Conversation cleared. How can I help you?",
+                "content": (
+                    "Conversation cleared. How can I help you?"
+                ),
             }
         ]
+
         st.rerun()
 
 
-# =========================================================
+# ============================================================
 # MAIN HEADER
-# =========================================================
+# ============================================================
 
 st.markdown(
     """
@@ -146,9 +167,9 @@ st.markdown(
 )
 
 
-# =========================================================
+# ============================================================
 # QUICK QUESTIONS
-# =========================================================
+# ============================================================
 
 st.markdown("### Explore what I can do")
 
@@ -170,27 +191,33 @@ for index, question in enumerate(suggestions):
             key=f"suggestion_{index}",
             use_container_width=True,
         ):
+
             st.session_state.pending_question = question
+
             st.rerun()
 
 
-# =========================================================
-# CHAT HISTORY
-# =========================================================
+# ============================================================
+# CHAT HISTORY DISPLAY
+# ============================================================
 
 st.divider()
 
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
+
         st.markdown(message["content"])
 
 
-# =========================================================
+# ============================================================
 # CHAT INPUT
-# =========================================================
+# ============================================================
 
-pending_question = st.session_state.pop("pending_question", None)
+pending_question = st.session_state.pop(
+    "pending_question",
+    None,
+)
 
 user_question = st.chat_input(
     "Ask a healthcare or general question..."
@@ -199,51 +226,79 @@ user_question = st.chat_input(
 question = pending_question or user_question
 
 
-# =========================================================
+# ============================================================
 # AI RESPONSE
-# =========================================================
+# ============================================================
 
 if question:
 
-    st.session_state.messages.append(
-        {
-            "role": "user",
-            "content": question,
-        }
-    )
+    question = question.strip()
 
-    with st.chat_message("user"):
-        st.markdown(question)
+    if question:
 
-    with st.chat_message("assistant"):
+        # Add the current user message to the interface history.
+        st.session_state.messages.append(
+            {
+                "role": "user",
+                "content": question,
+            }
+        )
 
-        with st.spinner("BGIE AI is thinking..."):
+        with st.chat_message("user"):
 
-            try:
-                answer = get_ai_response(question)
+            st.markdown(question)
 
-            except Exception:
-                st.error(
-                    "The AI assistant could not process your request. "
-                    "Please check the API configuration and try again."
+        with st.chat_message("assistant"):
+
+            with st.spinner("BGIE AI is thinking..."):
+
+                try:
+
+                    # Exclude the initial welcome message and
+                    # the current question from previous history.
+                    conversation_history = [
+                        {
+                            "role": message["role"],
+                            "content": message["content"],
+                        }
+                        for message in st.session_state.messages[1:-1]
+                        if message["role"] in {"user", "assistant"}
+                    ]
+
+                    answer = get_ai_response(
+                        question=question,
+                        history=conversation_history,
+                    )
+
+                except Exception as error:
+
+                    st.error(
+                        "The AI assistant could not process your "
+                        "request. Please check the backend connection."
+                    )
+
+                    print(
+                        "BGIE chatbot frontend error:",
+                        type(error).__name__,
+                    )
+
+                    answer = None
+
+            if answer:
+
+                st.markdown(answer)
+
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content": answer,
+                    }
                 )
-                answer = None
-
-        if answer:
-
-            st.markdown(answer)
-
-            st.session_state.messages.append(
-                {
-                    "role": "assistant",
-                    "content": answer,
-                }
-            )
 
 
-# =========================================================
+# ============================================================
 # FOOTER
-# =========================================================
+# ============================================================
 
 st.markdown(
     """
@@ -251,7 +306,7 @@ st.markdown(
         <strong>BGIE™ Healthcare AI Chatbot</strong><br>
         Developed by Omobuwa Blessed Adeoye<br>
         Blessedera GlowTechies Innovative Enterprises™<br>
-        Built with Python • Streamlit • LangChain • Google Gemini
+        Built with Python • Streamlit • FastAPI • Google Gemini
     </div>
     """,
     unsafe_allow_html=True,

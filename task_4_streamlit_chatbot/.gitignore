@@ -37,3 +37,11 @@ dist/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Temporary exports
+*.xlsx
+*.xls
+
+# Local database files
+*.db
+*.sqlite3

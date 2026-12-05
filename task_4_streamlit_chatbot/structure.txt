@@ -1,6 +1,28 @@
+BGIE™ HEALTHCARE AI CHATBOT
+TASK 4 — PROJECT STRUCTURE
+============================================================
+
 task_4_streamlit_chatbot/
 │
 ├── .streamlit/
+│
+├── backend/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── database.py
+│   ├── gemini_service.py
+│   ├── main.py
+│   │
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── style.css
+│   │   │
+│   │   └── js/
+│   │       └── main.js
+│   │
+│   └── templates/
+│       └── index.html
+│
 ├── interface/
 │   ├── __init__.py
 │   └── chatbot.py
@@ -8,26 +30,101 @@ task_4_streamlit_chatbot/
 ├── streamlit_app.py
 ├── requirements.txt
 ├── README.md
+├── structure.txt
+├── .env
 ├── .env.example
 └── .gitignore
 
 
+============================================================
+DIRECTORY AND FILE RESPONSIBILITIES
+============================================================
 
-(venv) C:\Users\HP\Desktop\bgt\2026\Apps\November\Datheon_Generative_AI_Internship\task_4_streamlit_chatbot>tree /F
-Folder PATH listing
-Volume serial number is C038-477F
-C:.
-│   .env.example
-│   .gitignore
-│   README.md
-│   requirements.txt
-│   streamlit_app.py
-│   structure.txt
-│   
-├───.streamlit
-└───interface
-        chatbot.py
-        __init__.py
-        
+1. backend/
+   FastAPI backend application.
 
-(venv) C:\Users\HP\Desktop\bgt\2026\Apps\November\Datheon_Generative_AI_Internship\task_4_streamlit_chatbot>
+   config.py
+   Central application and environment configuration.
+
+   database.py
+   Neon PostgreSQL connection, database initialization,
+   conversation persistence and archive retrieval.
+
+   gemini_service.py
+   Google Gemini SDK integration and AI response generation.
+
+   main.py
+   FastAPI application, API endpoints, dashboard routes,
+   conversation archive and Excel export.
+
+   static/css/style.css
+   Dashboard styling.
+
+   static/js/main.js
+   Dashboard interactions, API console, archive filtering,
+   pagination and Excel download.
+
+   templates/index.html
+   Bootstrap-based healthcare AI dashboard.
+
+
+2. interface/
+   Streamlit-to-FastAPI communication layer.
+
+   chatbot.py
+   Sends chatbot requests to FastAPI with session
+   identification and conversation source information.
+
+
+3. streamlit_app.py
+   Main Streamlit chatbot interface.
+
+
+4. requirements.txt
+   Python project dependencies.
+
+
+5. .env
+   Local environment variables and private credentials.
+   Must never be committed to GitHub.
+
+
+6. .env.example
+   Example environment configuration with placeholders.
+
+
+7. .gitignore
+   Excludes secrets, virtual environments, Python cache
+   and other unnecessary files.
+
+
+8. README.md
+   Project documentation, installation, architecture,
+   configuration and deployment instructions.
+
+
+============================================================
+APPLICATION ARCHITECTURE
+============================================================
+
+Streamlit Frontend
+        |
+        | HTTP Requests
+        v
+FastAPI Backend
+        |
+        +----------------------+
+        |                      |
+        v                      v
+Google Gemini API       Neon PostgreSQL
+        |                      |
+        v                      v
+AI Responses             Conversation Archive
+                               |
+                               v
+                         Excel Export
+
+
+============================================================
+END OF PROJECT STRUCTURE
+============================================================
