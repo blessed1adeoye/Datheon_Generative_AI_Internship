@@ -51,7 +51,7 @@ except Exception:
 
 API_BASE_URL = os.getenv(
     "API_BASE_URL",
-    "http://127.0.0.1:8000",
+    "https://datheon-task-4-healthcare-ai-backend.onrender.com",
 ).strip().rstrip("/")
 
 CHAT_ENDPOINT = f"{API_BASE_URL}/chat"
