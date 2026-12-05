@@ -335,4 +335,3 @@ def render_about_me():
 
 
 
-# https://bgie-him-knowledge-assistant.streamlit.app/
