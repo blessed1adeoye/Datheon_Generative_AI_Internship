@@ -5,7 +5,9 @@
 
 {% block content %}
 
-<!-- Hero Section -->
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
 <section class="hero-section">
     <div class="container">
         <div class="row align-items-center min-vh-75">
@@ -14,7 +16,7 @@
 
                 <span class="hero-label">
                     <i class="bi bi-stars me-2"></i>
-                    PYTHON + GENERATIVE AI INTERNSHIP
+                    DATHEON GENERATIVE AI INTERNSHIP
                 </span>
 
                 <h1 class="hero-title mt-4">
@@ -23,22 +25,26 @@
                 </h1>
 
                 <p class="hero-description mt-4">
-                    Welcome to the BGIE AI Innovation Hub — a showcase
-                    of four independent projects exploring structured
-                    AI extraction, Retrieval-Augmented Generation,
-                    intelligent AI agents and conversational AI.
+                    Welcome to the BGIE™ AI Innovation Hub — an
+                    interactive showcase of four completed Python
+                    and Generative AI applications covering
+                    structured AI extraction, healthcare knowledge
+                    retrieval, intelligent AI agents and
+                    conversational AI.
                 </p>
 
                 <div class="d-flex flex-wrap gap-3 mt-4">
 
                     <a href="{{ url_for('tasks_page') }}"
                        class="btn btn-primary btn-lg">
+
                         <i class="bi bi-grid-3x3-gap-fill me-2"></i>
                         Explore Projects
                     </a>
 
                     <a href="{{ url_for('about') }}"
                        class="btn btn-outline-light btn-lg">
+
                         <i class="bi bi-person-circle me-2"></i>
                         About Developer
                     </a>
@@ -46,6 +52,7 @@
                 </div>
 
                 <div class="hero-meta mt-5">
+
                     <span>
                         <i class="bi bi-code-slash me-2"></i>
                         Python Development
@@ -60,9 +67,11 @@
                         <i class="bi bi-database me-2"></i>
                         Intelligent Data Systems
                     </span>
+
                 </div>
 
             </div>
+
 
             <div class="col-lg-5 mt-5 mt-lg-0">
 
@@ -101,7 +110,9 @@
 </section>
 
 
-<!-- Statistics -->
+<!-- ============================================================
+     STATISTICS
+============================================================ -->
 <section class="stats-section">
     <div class="container">
 
@@ -111,7 +122,7 @@
                 <div class="stat-card">
                     <i class="bi bi-grid-fill"></i>
                     <h2>{{ tasks|length }}</h2>
-                    <p>AI Projects</p>
+                    <p>Completed Projects</p>
                 </div>
             </div>
 
@@ -135,7 +146,7 @@
                 <div class="stat-card">
                     <i class="bi bi-layers-fill"></i>
                     <h2>4</h2>
-                    <p>Project Areas</p>
+                    <p>Engineering Areas</p>
                 </div>
             </div>
 
@@ -145,7 +156,9 @@
 </section>
 
 
-<!-- Introduction -->
+<!-- ============================================================
+     PROJECT INTRODUCTION
+============================================================ -->
 <section class="section-padding">
     <div class="container">
 
@@ -159,13 +172,16 @@
             <h2>Practical AI Engineering in Action</h2>
 
             <p>
-                Each project addresses a different problem and
-                demonstrates a practical application of Python
-                and Generative AI technologies.
+                Four independent applications demonstrating
+                practical approaches to document intelligence,
+                healthcare knowledge retrieval, AI agents and
+                conversational systems.
             </p>
 
         </div>
 
+
+        <!-- Project Cards -->
         <div class="row g-4 mt-4">
 
             {% for task in tasks %}
@@ -175,6 +191,7 @@
                 <div class="project-card h-100">
 
                     <div class="project-card-top">
+
                         <span class="project-number">
                             {{ task.number }}
                         </span>
@@ -183,19 +200,15 @@
                             <i class="bi bi-check-circle-fill me-1"></i>
                             {{ task.status }}
                         </span>
+
                     </div>
 
+
+                    <!-- Configured Project Icon -->
                     <div class="project-icon">
-                        {% if task.number == "01" %}
-                            <i class="bi bi-file-earmark-code"></i>
-                        {% elif task.number == "02" %}
-                            <i class="bi bi-search"></i>
-                        {% elif task.number == "03" %}
-                            <i class="bi bi-robot"></i>
-                        {% else %}
-                            <i class="bi bi-chat-dots"></i>
-                        {% endif %}
+                        <i class="{{ task.icon }}"></i>
                     </div>
+
 
                     <span class="project-category">
                         {{ task.category }}
@@ -205,20 +218,72 @@
 
                     <p>{{ task.description }}</p>
 
+
+                    <!-- Technologies -->
                     <div class="technology-list">
+
                         {% for technology in task.technologies[:4] %}
+
                             <span>
                                 <i class="bi bi-check2 me-1"></i>
                                 {{ technology }}
                             </span>
+
                         {% endfor %}
+
                     </div>
 
-                    <a href="{{ url_for('task_detail', slug=task.slug) }}"
-                       class="project-link">
-                        Explore Project
-                        <i class="bi bi-arrow-right ms-2"></i>
-                    </a>
+
+                    <!-- Framework -->
+                    <p class="small mt-3 mb-2">
+                        <i class="bi bi-layers me-2"></i>
+                        Framework: {{ task.framework }}
+                    </p>
+
+
+                    <!-- Project Actions -->
+                    <div class="d-flex flex-wrap gap-3 mt-3">
+
+                        <a href="{{ url_for('task_detail', slug=task.slug) }}"
+                           class="project-link">
+
+                            Project Details
+                            <i class="bi bi-arrow-right ms-2"></i>
+
+                        </a>
+
+                        <a href="{{ task.demo_url }}"
+                           class="project-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <i class="bi bi-box-arrow-up-right me-1"></i>
+                            Live Application
+
+                        </a>
+
+                    </div>
+
+
+                    {% if task.backend_url %}
+
+                    <div class="mt-3">
+
+                        <a href="{{ task.backend_url }}"
+                           class="small text-decoration-none"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <i class="bi bi-hdd-network me-1"></i>
+                            FastAPI Backend & Dashboard
+
+                            <i class="bi bi-arrow-up-right ms-1"></i>
+
+                        </a>
+
+                    </div>
+
+                    {% endif %}
 
                 </div>
 
@@ -228,19 +293,26 @@
 
         </div>
 
+
         <div class="text-center mt-5">
+
             <a href="{{ url_for('tasks_page') }}"
                class="btn btn-primary btn-lg">
+
                 View All Projects
                 <i class="bi bi-arrow-right ms-2"></i>
+
             </a>
+
         </div>
 
     </div>
 </section>
 
 
-<!-- Developer Section -->
+<!-- ============================================================
+     DEVELOPER SECTION
+============================================================ -->
 <section class="developer-section section-padding">
     <div class="container">
 
@@ -256,25 +328,31 @@
                 <h2>Technology with a Purpose.</h2>
 
                 <p>
-                    I am {{ profile.name }}, a Health Information
-                    Management Professional and technology enthusiast
-                    exploring how Python, data engineering and
-                    Generative AI can solve practical problems.
+                    I am {{ profile.name }}, a Senior Health
+                    Information Management Officer with professional
+                    interests spanning Health Informatics, Clinical
+                    Data Analytics, Data Engineering and Artificial
+                    Intelligence.
                 </p>
 
                 <p>
-                    This showcase reflects my continued development
-                    in AI engineering, intelligent automation and
-                    healthcare-focused technology.
+                    My work explores how Python, data systems,
+                    Machine Learning and Large Language Models
+                    can be applied to practical problems, including
+                    healthcare information management and
+                    intelligent automation.
                 </p>
 
                 <a href="{{ url_for('about') }}"
                    class="btn btn-outline-light mt-3">
+
                     Learn More About Me
                     <i class="bi bi-arrow-up-right ms-2"></i>
+
                 </a>
 
             </div>
+
 
             <div class="col-lg-5">
 
@@ -285,6 +363,7 @@
                     </div>
 
                     <h4>{{ profile.name }}</h4>
+
                     <p>{{ profile.title }}</p>
 
                     <div class="developer-location">
@@ -292,20 +371,41 @@
                         {{ profile.location }}
                     </div>
 
+
+                    <!-- Professional Specialisations -->
+                    {% if profile.specialisations %}
+
+                    <div class="technology-list mt-3">
+
+                        {% for specialisation in profile.specialisations %}
+
+                            <span>{{ specialisation }}</span>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% endif %}
+
+
                     <div class="developer-socials mt-4">
 
                         <a href="{{ profile.github }}"
                            target="_blank"
                            rel="noopener noreferrer">
+
                             <i class="bi bi-github"></i>
                             GitHub
+
                         </a>
 
                         <a href="{{ profile.linkedin }}"
                            target="_blank"
                            rel="noopener noreferrer">
+
                             <i class="bi bi-linkedin"></i>
                             LinkedIn
+
                         </a>
 
                     </div>
@@ -315,11 +415,14 @@
             </div>
 
         </div>
+
     </div>
 </section>
 
 
-<!-- Final Call to Action -->
+<!-- ============================================================
+     FINAL CALL TO ACTION
+============================================================ -->
 <section class="cta-section">
     <div class="container text-center">
 
@@ -328,14 +431,16 @@
         <h2>Explore the Possibilities of Generative AI</h2>
 
         <p>
-            Discover the projects, technologies and ideas
-            behind this engineering journey.
+            Discover the applications, technologies and engineering
+            decisions behind this Datheon internship project collection.
         </p>
 
         <a href="{{ url_for('tasks_page') }}"
            class="btn btn-light btn-lg mt-3">
+
             Explore the Project Collection
             <i class="bi bi-arrow-right ms-2"></i>
+
         </a>
 
     </div>

@@ -5,292 +5,649 @@
 
 {% block content %}
 
-<!-- Project Hero -->
-<section class="page-hero project-detail-hero">
+<!-- ============================================================
+     PROJECT HERO
+============================================================ -->
+<section class="project-detail-hero">
     <div class="container">
+        <div class="project-hero-content">
 
-        <a href="{{ url_for('tasks_page') }}" class="back-link">
-            <i class="bi bi-arrow-left me-2"></i>
-            Back to All Projects
-        </a>
+            <a href="{{ url_for('tasks_page') }}" class="project-back-link">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to all projects
+            </a>
 
-        <div class="mt-4">
-
-            <span class="section-eyebrow">
-                <i class="bi bi-code-square me-2"></i>
-                TASK {{ task.number }} · {{ task.category }}
-            </span>
-
-            <h1>{{ task.title }}</h1>
-
-            <p>{{ task.description }}</p>
-
-            <div class="page-hero-meta">
-
-                <span>
-                    <i class="bi bi-window-stack me-2"></i>
-                    {{ task.framework }}
+            <div class="project-hero-eyebrow">
+                <span class="project-number">
+                    TASK {{ task.number }}
                 </span>
+                <span class="project-category">
+                    <i class="bi {{ task.icon|default('bi-code-square') }} me-2"></i>
+                    {{ task.category|default('Generative AI Project') }}
+                </span>
+            </div>
 
+            <h1 class="project-hero-title">{{ task.title }}</h1>
+
+            <p class="project-hero-description">
+                {{ task.description }}
+            </p>
+
+            <div class="project-hero-meta">
                 <span>
                     <i class="bi bi-check-circle-fill me-2"></i>
-                    {{ task.status }}
+                    {{ task.status|default('Completed') }}
                 </span>
 
+                {% if task.framework %}
                 <span>
-                    <i class="bi bi-folder2 me-2"></i>
-                    {{ task.folder }}
+                    <i class="bi bi-layers me-2"></i>
+                    {{ task.framework }}
                 </span>
+                {% endif %}
 
+                {% if task.deployment %}
+                <span>
+                    <i class="bi bi-cloud-check me-2"></i>
+                    {{ task.deployment }}
+                </span>
+                {% endif %}
+            </div>
+
+            <div class="project-hero-actions">
+                {% if task.demo_url %}
+                <a href="{{ task.demo_url }}"
+                   class="btn btn-primary btn-lg"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="bi bi-box-arrow-up-right me-2"></i>
+                    Launch Live Application
+                </a>
+                {% endif %}
+
+                {% if task.backend_url %}
+                <a href="{{ task.backend_url }}"
+                   class="btn btn-outline-light btn-lg"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="bi bi-speedometer2 me-2"></i>
+                    Open Backend Dashboard
+                </a>
+                {% endif %}
+
+                <a href="{{ url_for('tasks_page') }}"
+                   class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-grid me-2"></i>
+                    Explore Projects
+                </a>
             </div>
 
         </div>
-
     </div>
 </section>
 
 
-<!-- Project Overview -->
-<section class="section-padding">
+<!-- ============================================================
+     PROJECT DETAILS
+============================================================ -->
+<section class="project-detail-section section-padding">
     <div class="container">
+        <div class="row g-4">
 
-        <div class="row g-5">
-
-            <!-- Main Project Information -->
+            <!-- MAIN CONTENT -->
             <div class="col-lg-8">
+                <div class="project-main-content">
 
-                <div class="detail-section">
-
-                    <span class="section-eyebrow">
-                        <i class="bi bi-info-circle-fill me-2"></i>
-                        PROJECT OVERVIEW
-                    </span>
-
-                    <h2>About This Project</h2>
-
-                    <p>{{ task.description }}</p>
-
-                </div>
-
-
-                <!-- Problem -->
-                <div class="detail-section">
-
-                    <div class="detail-heading">
-                        <div class="detail-icon problem-icon">
-                            <i class="bi bi-exclamation-circle"></i>
+                    <!-- OVERVIEW -->
+                    <article class="project-content-card">
+                        <div class="project-section-heading">
+                            <span class="section-subtitle">PROJECT OVERVIEW</span>
+                            <h2>
+                                <i class="bi bi-journal-text"></i>
+                                About This Project
+                            </h2>
                         </div>
 
-                        <h3>The Problem</h3>
-                    </div>
+                        <p>{{ task.description }}</p>
 
-                    <p>{{ task.problem }}</p>
+                        {% if task.overview %}
+                        <p>{{ task.overview }}</p>
+                        {% endif %}
+                    </article>
 
-                </div>
 
-
-                <!-- Solution -->
-                <div class="detail-section">
-
-                    <div class="detail-heading">
-                        <div class="detail-icon solution-icon">
-                            <i class="bi bi-lightbulb-fill"></i>
+                    <!-- PROBLEM -->
+                    {% if task.problem %}
+                    <article class="project-content-card">
+                        <div class="project-section-heading">
+                            <span class="section-subtitle">THE CHALLENGE</span>
+                            <h2>
+                                <i class="bi bi-exclamation-diamond"></i>
+                                Problem Statement
+                            </h2>
                         </div>
 
-                        <h3>The Solution</h3>
-                    </div>
+                        <div class="project-narrative problem-narrative">
+                            {{ task.problem }}
+                        </div>
+                    </article>
+                    {% endif %}
 
-                    <p>{{ task.solution }}</p>
 
-                </div>
-
-
-                <!-- Features -->
-                <div class="detail-section">
-
-                    <div class="detail-heading">
-                        <div class="detail-icon feature-icon">
-                            <i class="bi bi-stars"></i>
+                    <!-- SOLUTION -->
+                    {% if task.solution %}
+                    <article class="project-content-card">
+                        <div class="project-section-heading">
+                            <span class="section-subtitle">THE APPROACH</span>
+                            <h2>
+                                <i class="bi bi-lightbulb"></i>
+                                Proposed Solution
+                            </h2>
                         </div>
 
-                        <h3>Key Features</h3>
-                    </div>
+                        <div class="project-narrative solution-narrative">
+                            {{ task.solution }}
+                        </div>
+                    </article>
+                    {% endif %}
 
-                    <div class="feature-list">
 
-                        {% for feature in task.features %}
-
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill"></i>
-                            <span>{{ feature }}</span>
+                    <!-- FEATURES -->
+                    {% if task.features %}
+                    <article class="project-content-card">
+                        <div class="project-section-heading">
+                            <span class="section-subtitle">CORE CAPABILITIES</span>
+                            <h2>
+                                <i class="bi bi-stars"></i>
+                                Key Features
+                            </h2>
+                            <p>
+                                Core capabilities implemented in this application.
+                            </p>
                         </div>
 
-                        {% endfor %}
+                        <div class="row g-3">
+                            {% for feature in task.features %}
+                            <div class="col-md-6">
+                                <div class="project-feature-item">
+                                    <span class="feature-check">
+                                        <i class="bi bi-check-lg"></i>
+                                    </span>
+                                    <span>{{ feature }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </article>
+                    {% endif %}
 
-                    </div>
 
-                </div>
-
-
-                <!-- Technologies -->
-                <div class="detail-section">
-
-                    <div class="detail-heading">
-                        <div class="detail-icon technology-icon">
-                            <i class="bi bi-cpu-fill"></i>
+                    <!-- TECHNOLOGIES -->
+                    {% if task.technologies %}
+                    <article class="project-content-card">
+                        <div class="project-section-heading">
+                            <span class="section-subtitle">DEVELOPMENT STACK</span>
+                            <h2>
+                                <i class="bi bi-tools"></i>
+                                Technologies Used
+                            </h2>
+                            <p>
+                                Frameworks, libraries and services used to build the project.
+                            </p>
                         </div>
 
-                        <h3>Technologies Used</h3>
-                    </div>
+                        <div class="technology-list">
+                            {% for technology in task.technologies %}
+                            <span class="technology-badge">
+                                <i class="bi bi-code-slash"></i>
+                                {{ technology }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </article>
+                    {% endif %}
 
-                    <div class="technology-list detail-technologies">
 
-                        {% for technology in task.technologies %}
+                    <!-- ARCHITECTURE -->
+                    <article class="project-content-card">
+                        <div class="project-section-heading">
+                            <span class="section-subtitle">IMPLEMENTATION</span>
+                            <h2>
+                                <i class="bi bi-diagram-3"></i>
+                                Project Architecture
+                            </h2>
+                        </div>
 
-                        <span>
-                            <i class="bi bi-code-slash me-1"></i>
-                            {{ technology }}
-                        </span>
+                        {% if task.slug == 'structured-llm-extractor' %}
 
-                        {% endfor %}
+                        <p>
+                            The structured extraction application accepts source
+                            documents, processes their content through a Gemini
+                            language model, and validates the extracted information
+                            against defined Pydantic schemas before producing
+                            structured JSON output.
+                        </p>
 
-                    </div>
+                        <div class="architecture-flow">
+                            <div class="architecture-step">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span>Source Document</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-braces"></i>
+                                <span>Prompt Pipeline</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-stars"></i>
+                                <span>Gemini AI Extraction</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-filetype-json"></i>
+                                <span>Pydantic Validation and JSON Output</span>
+                            </div>
+                        </div>
+
+                        {% elif task.slug == 'document-qa-rag' %}
+
+                        <p>
+                            The knowledge assistant uses a retrieval-augmented
+                            generation workflow. Documents are divided into
+                            searchable chunks, stored in a vector database and
+                            retrieved as contextual information when a user asks
+                            a question. The language model uses the retrieved
+                            context to generate a relevant response.
+                        </p>
+
+                        <div class="architecture-flow">
+                            <div class="architecture-step">
+                                <i class="bi bi-file-earmark-pdf"></i>
+                                <span>Knowledge Documents</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-scissors"></i>
+                                <span>Document Chunking</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-database"></i>
+                                <span>ChromaDB Vector Store</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-stars"></i>
+                                <span>Contextual AI Response</span>
+                            </div>
+                        </div>
+
+                        {% elif task.slug == 'multi-tool-ai-agent' %}
+
+                        <p>
+                            The multi-tool AI agent combines a language model
+                            with specialised tools. It can handle conversational
+                            requests, perform calculations and retrieve relevant
+                            information from the healthcare knowledge base.
+                            The agent selects the appropriate capability based
+                            on the user's request.
+                        </p>
+
+                        <div class="architecture-flow">
+                            <div class="architecture-step">
+                                <i class="bi bi-person"></i>
+                                <span>User Request</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-cpu"></i>
+                                <span>LangChain AI Agent</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step architecture-tools">
+                                <div>
+                                    <i class="bi bi-calculator"></i>
+                                    <span>Calculator</span>
+                                </div>
+                                <div>
+                                    <i class="bi bi-search"></i>
+                                    <span>HIM Knowledge Search</span>
+                                </div>
+                                <div>
+                                    <i class="bi bi-chat-dots"></i>
+                                    <span>Conversation</span>
+                                </div>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-stars"></i>
+                                <span>AI Response</span>
+                            </div>
+                        </div>
+
+                        {% elif task.slug == 'generative-ai-chatbot' %}
+
+                        <p>
+                            The BGIE™ Healthcare AI Chatbot uses a Streamlit
+                            frontend connected to a separate FastAPI backend.
+                            User messages are processed by the backend, which
+                            communicates with Gemini and persists questions
+                            and AI responses in Neon PostgreSQL.
+                        </p>
+
+                        <div class="architecture-flow">
+                            <div class="architecture-step">
+                                <i class="bi bi-window"></i>
+                                <span>Streamlit Chatbot</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-hdd-network"></i>
+                                <span>FastAPI Backend</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-stars"></i>
+                                <span>Gemini AI</span>
+                            </div>
+                            <div class="architecture-arrow">
+                                <i class="bi bi-arrow-down"></i>
+                            </div>
+                            <div class="architecture-step">
+                                <i class="bi bi-database"></i>
+                                <span>Neon PostgreSQL</span>
+                            </div>
+                        </div>
+
+                        <div class="architecture-note">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <p>
+                                Backend records are retained independently of
+                                individual Streamlit sessions. The FastAPI
+                                dashboard provides access to conversation
+                                records, date-based filtering and Excel export.
+                            </p>
+                        </div>
+
+                        {% else %}
+
+                        <p>
+                            The application is organised around its specific
+                            project requirements, with the selected technologies
+                            supporting its user interface, processing workflow
+                            and application functionality.
+                        </p>
+
+                        {% endif %}
+                    </article>
+
+
+                    <!-- APPLICATION ACCESS -->
+                    <article class="project-content-card project-access-card">
+                        <div class="project-section-heading">
+                            <span class="section-subtitle">EXPLORE THE APPLICATION</span>
+                            <h2>
+                                <i class="bi bi-rocket-takeoff"></i>
+                                Access the Live Project
+                            </h2>
+                        </div>
+
+                        <p>
+                            Explore the deployed application and experience
+                            the project in action.
+                        </p>
+
+                        <div class="project-access-actions">
+                            {% if task.demo_url %}
+                            <a href="{{ task.demo_url }}"
+                               class="btn btn-primary"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="bi bi-box-arrow-up-right me-2"></i>
+                                Launch Live Application
+                            </a>
+                            {% endif %}
+
+                            {% if task.backend_url %}
+                            <a href="{{ task.backend_url }}"
+                               class="btn btn-outline-primary"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="bi bi-speedometer2 me-2"></i>
+                                Open FastAPI Dashboard
+                            </a>
+                            {% endif %}
+                        </div>
+                    </article>
 
                 </div>
-
             </div>
 
 
-            <!-- Project Sidebar -->
+            <!-- PROJECT SIDEBAR -->
             <div class="col-lg-4">
-
                 <aside class="project-sidebar">
 
+                    <!-- PROJECT INFORMATION -->
                     <div class="sidebar-card">
-
-                        <h4>
-                            <i class="bi bi-clipboard-data me-2"></i>
-                            Project Information
-                        </h4>
-
-                        <div class="sidebar-information">
-
-                            <div class="sidebar-info-item">
-                                <span>Project Number</span>
-                                <strong>Task {{ task.number }}</strong>
-                            </div>
-
-                            <div class="sidebar-info-item">
-                                <span>Category</span>
-                                <strong>{{ task.category }}</strong>
-                            </div>
-
-                            <div class="sidebar-info-item">
-                                <span>Framework</span>
-                                <strong>{{ task.framework }}</strong>
-                            </div>
-
-                            <div class="sidebar-info-item">
-                                <span>Development Status</span>
-                                <strong class="text-success">
-                                    <i class="bi bi-check-circle-fill me-1"></i>
-                                    {{ task.status }}
-                                </strong>
-                            </div>
-
-                            <div class="sidebar-info-item">
-                                <span>Project Directory</span>
-                                <strong class="folder-name">
-                                    {{ task.folder }}
-                                </strong>
-                            </div>
-
+                        <div class="sidebar-card-heading">
+                            <i class="bi bi-info-circle"></i>
+                            <h3>Project Information</h3>
                         </div>
 
+                        <div class="sidebar-info-item">
+                            <span class="sidebar-label">Project</span>
+                            <strong>{{ task.title }}</strong>
+                        </div>
+
+                        <div class="sidebar-info-item">
+                            <span class="sidebar-label">Task</span>
+                            <strong>Task {{ task.number }}</strong>
+                        </div>
+
+                        <div class="sidebar-info-item">
+                            <span class="sidebar-label">Category</span>
+                            <strong>{{ task.category|default('Generative AI') }}</strong>
+                        </div>
+
+                        <div class="sidebar-info-item">
+                            <span class="sidebar-label">Status</span>
+                            <strong>{{ task.status|default('Completed') }}</strong>
+                        </div>
+
+                        {% if task.framework %}
+                        <div class="sidebar-info-item">
+                            <span class="sidebar-label">Framework</span>
+                            <strong>{{ task.framework }}</strong>
+                        </div>
+                        {% endif %}
+
+                        {% if task.deployment %}
+                        <div class="sidebar-info-item">
+                            <span class="sidebar-label">Deployment</span>
+                            <strong>{{ task.deployment }}</strong>
+                        </div>
+                        {% endif %}
+
+                        {% if task.repository_folder %}
+                        <div class="sidebar-info-item">
+                            <span class="sidebar-label">Repository Folder</span>
+                            <strong class="repository-folder">
+                                {{ task.repository_folder }}
+                            </strong>
+                        </div>
+                        {% endif %}
                     </div>
 
 
-                    <div class="sidebar-card sidebar-developer-card">
-
-                        <div class="sidebar-developer-icon">
-                            <i class="bi bi-person-workspace"></i>
+                    <!-- APPLICATION LINKS -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-card-heading">
+                            <i class="bi bi-box-arrow-up-right"></i>
+                            <h3>Application Access</h3>
                         </div>
 
-                        <h4>Developed By</h4>
+                        {% if task.demo_url %}
+                        <a href="{{ task.demo_url }}"
+                           class="btn btn-primary w-100 mb-3"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="bi bi-rocket-takeoff me-2"></i>
+                            Launch Live Application
+                        </a>
+                        {% endif %}
 
-                        <p class="developer-name">
-                            {{ profile.name }}
+                        {% if task.backend_url %}
+                        <a href="{{ task.backend_url }}"
+                           class="btn btn-outline-primary w-100"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            FastAPI Backend Dashboard
+                        </a>
+                        {% endif %}
+
+                        {% if not task.demo_url and not task.backend_url %}
+                        <p class="sidebar-empty-message">
+                            Application links are not currently configured.
+                        </p>
+                        {% endif %}
+                    </div>
+
+
+                    <!-- DEVELOPER -->
+                    <div class="sidebar-card developer-sidebar-card">
+                        <div class="sidebar-card-heading">
+                            <i class="bi bi-person-badge"></i>
+                            <h3>Developer</h3>
+                        </div>
+
+                        <h4>
+                            {{ profile.name|default('Omobuwa Blessed Adeoye') }}
+                        </h4>
+
+                        <p class="developer-sidebar-title">
+                            {{ profile.title|default('Senior Health Information Management Officer | Clinical Data Analyst | Data & AI Engineer') }}
                         </p>
 
-                        <p class="developer-title">
-                            {{ profile.title }}
-                        </p>
-
-                        <div class="d-grid gap-2">
-
-                            <a href="{{ profile.github }}"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="btn btn-outline-light">
-                                <i class="bi bi-github me-2"></i>
-                                GitHub Profile
-                            </a>
-
+                        <div class="developer-social-links">
+                            {% if profile.linkedin %}
                             <a href="{{ profile.linkedin }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="btn btn-outline-light">
-                                <i class="bi bi-linkedin me-2"></i>
-                                LinkedIn Profile
+                               aria-label="LinkedIn profile">
+                                <i class="bi bi-linkedin"></i>
                             </a>
+                            {% endif %}
 
+                            {% if profile.github %}
+                            <a href="{{ profile.github }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="GitHub profile">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            {% endif %}
                         </div>
 
+                        <a href="{{ url_for('about') }}"
+                           class="developer-about-link">
+                            More about the developer
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
                     </div>
 
                 </aside>
-
             </div>
 
         </div>
-
     </div>
 </section>
 
 
-<!-- Other Projects -->
-<section class="related-projects section-padding">
-
+<!-- ============================================================
+     RELATED PROJECTS
+============================================================ -->
+<section class="related-projects-section section-padding">
     <div class="container">
 
-        <div class="section-heading text-center">
-
-            <span class="section-eyebrow">
-                <i class="bi bi-collection-fill me-2"></i>
-                CONTINUE EXPLORING
-            </span>
-
-            <h2>Discover More Projects</h2>
-
+        <div class="section-heading text-center mb-5">
+            <span class="section-subtitle">EXPLORE MORE</span>
+            <h2>Related Projects</h2>
             <p>
-                Explore the other applications in this AI engineering
-                project collection.
+                Explore the other applications developed as part of the
+                BGIE™ Generative AI Internship portfolio.
             </p>
-
         </div>
 
-        <div class="text-center mt-4">
+        <div class="row g-4">
+            {% for related_task in tasks %}
+                {% if related_task.slug != task.slug %}
 
-            <a href="{{ url_for('tasks_page') }}"
-               class="btn btn-primary btn-lg">
-                <i class="bi bi-grid-fill me-2"></i>
-                View All Projects
-            </a>
+                <div class="col-md-6 col-lg-4">
+                    <article class="related-project-card h-100">
 
+                        <div class="related-project-icon">
+                            <i class="bi {{ related_task.icon|default('bi-code-square') }}"></i>
+                        </div>
+
+                        <span class="related-project-number">
+                            TASK {{ related_task.number }}
+                        </span>
+
+                        <h3>{{ related_task.title }}</h3>
+
+                        <p>{{ related_task.description }}</p>
+
+                        <div class="related-project-actions">
+                            <a href="{{ url_for('task_detail', slug=related_task.slug) }}"
+                               class="btn btn-outline-primary">
+                                View Project
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </a>
+
+                            {% if related_task.demo_url %}
+                            <a href="{{ related_task.demo_url }}"
+                               class="related-live-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>
+                                Live App
+                            </a>
+                            {% endif %}
+                        </div>
+
+                    </article>
+                </div>
+
+                {% endif %}
+            {% endfor %}
         </div>
 
     </div>
-
 </section>
 
 {% endblock %}
